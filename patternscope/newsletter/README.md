@@ -29,6 +29,7 @@ paid PDFs must never be committed. Only the free sample issue lives in `docs/sco
 | `build2.py` + `template2.html` + `render.js` | Pattern Terminal playbook |
 | `build_journal.py` + `rj.js` | Trading Journal |
 | `shots.js` + `towebp.py` | Page images for the sales site |
+| `video/promo.html` + `video/record.js` | 57-second vertical promo video (problem → proof → product). `node video/record.js` writes `docs/scorecard/swing-scorecard-promo.mp4`; needs ffmpeg. No sound. |
 | `score.py` | Rebuilds `data/ledger.csv` (live record; single results capped at +3R, raw kept in `R_raw`) |
 | `data/ledger.csv` | Every published signal, scored. 2,121 closed, 12 Oct to 8 Dec 2026 |
 | `data/charts.json` | Candles for the charts, taken from the cockpit page on 9 Dec 2026 |

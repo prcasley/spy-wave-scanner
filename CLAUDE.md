@@ -34,7 +34,7 @@ spy-wave-scanner/
 │   ├── index.html                     # Latest generated dashboard
 │   ├── latest.json                    # Machine-readable snapshot of the latest run
 │   └── archive/                       # One HTML per run, YYYY-MM-DD-<slot>.html
-│   └── scorecard/                     # Swing Scorecard ($1 newsletter) sales page (static): index.html, img/*.webp, free sample issue PDF
+│   └── scorecard/                     # Swing Scorecard ($1 newsletter) sales page (static): index.html, img/*.webp, free sample issue PDF, promo video (mp4)
 │
 ├── src/
 │   ├── __init__.py

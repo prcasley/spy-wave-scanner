@@ -1,0 +1,134 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Swing Scorecard promo</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* 1080x1920 vertical. Tokens from ../DESIGN.md. Every frame is a pure function of time: render(t). */
+:root{--canvas:#0b0e11;--panel:#12161c;--hair:#2b3139;--ink:#eaecef;--muted:#848e9c;--amber:#f0b90b;--up:#0ecb81;--down:#f6465d;--brand:#7132f5}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--canvas);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;-webkit-font-smoothing:antialiased}
+.mono{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+.top{position:absolute;left:0;right:0;top:0;height:112px;border-bottom:1px solid var(--hair);display:flex;align-items:center;gap:18px;padding:0 72px;font:600 26px 'IBM Plex Mono';letter-spacing:.08em;color:#fff;z-index:5}
+.top i{width:22px;height:22px;background:var(--brand)}.top span{margin-left:auto;color:var(--muted);font-weight:500}
+.bar{position:absolute;left:0;bottom:0;height:8px;background:var(--amber);z-index:5}
+.foot{position:absolute;left:72px;right:72px;bottom:44px;font:500 20px 'IBM Plex Mono';letter-spacing:.06em;color:var(--muted);text-transform:uppercase;z-index:5}
+.sc{position:absolute;inset:112px 0 0 0;padding:0 72px 150px;visibility:hidden;display:flex;flex-direction:column;justify-content:center}
+.lab{font:600 28px 'IBM Plex Mono';letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:36px}
+h1{font-weight:600;font-size:112px;line-height:1.02;letter-spacing:-.03em;color:#fff}
+h2{font-weight:600;font-size:84px;line-height:1.05;letter-spacing:-.03em;color:#fff}
+p{font-size:48px;line-height:1.3;color:var(--ink);margin-top:44px}
+.mu{color:var(--muted)}.am{color:var(--amber)}.dn{color:var(--down)}.up{color:var(--up)}
+.huge{font:500 360px/0.95 'IBM Plex Mono';letter-spacing:-.06em;color:#fff}
+.stats{margin-top:70px;border-top:2px solid #fff}
+.stats div{display:flex;justify-content:space-between;align-items:baseline;padding:30px 0;border-bottom:1px solid var(--hair)}
+.stats b{font:500 84px 'IBM Plex Mono';letter-spacing:-.03em;color:#fff}.stats span{font-size:38px;color:var(--muted)}
+#grid{display:grid;grid-template-columns:repeat(22,1fr);gap:8px;margin-top:64px}
+#grid i{aspect-ratio:1;background:var(--hair)}
+.key{display:flex;gap:44px;margin-top:36px;font:500 28px 'IBM Plex Mono';color:var(--muted)}.key i{display:inline-block;width:22px;height:22px;margin-right:12px;vertical-align:-2px}
+.rows{margin-top:56px;border-top:2px solid #fff}
+.row{display:grid;grid-template-columns:1fr auto;align-items:center;padding:26px 0;border-bottom:1px solid var(--hair)}
+.row b{font-weight:500;font-size:50px;color:#fff}.row small{display:block;font:400 28px 'IBM Plex Mono';color:var(--muted);margin-top:6px}
+.stamp{font:600 28px 'IBM Plex Mono';letter-spacing:.08em;color:var(--down);border:2px solid var(--down);padding:10px 16px;border-radius:2px}
+.shot{border:1px solid var(--hair);width:936px;display:block;margin-top:56px}
+.step{display:grid;grid-template-columns:90px 1fr;margin-top:52px}.step span{font:600 34px 'IBM Plex Mono';color:var(--amber);padding-top:14px}.step b{font-weight:600;font-size:66px;line-height:1.08;color:#fff;letter-spacing:-.02em}.step em{display:block;font-style:normal;font-size:40px;color:var(--muted);margin-top:14px;line-height:1.3}
+.pages{position:relative;height:742px;margin-top:40px}.pages img{position:absolute;left:0;top:0;margin:0}
+.price{font:500 420px/0.9 'IBM Plex Mono';letter-spacing:-.06em;color:#fff}
+.cta{align-self:flex-start;background:var(--amber);color:#0b0e11;font-weight:600;font-size:52px;padding:30px 48px;border-radius:2px;margin-top:64px}
+.incl{margin-top:64px;border-top:1px solid var(--hair)}.incl div{padding:24px 0;border-bottom:1px solid var(--hair);font-size:40px;display:grid;grid-template-columns:70px 1fr}.incl span{font:500 28px 'IBM Plex Mono';color:var(--amber);padding-top:10px}
+</style></head><body>
+<div class="top"><i></i>SWING SCORECARD<span id="clock"></span></div>
+
+<section class="sc" data-s="0,5.2">
+ <div class="lab" data-a="0.2">Question</div>
+ <h1 data-a="0.4">How many chart patterns do you trade?</h1>
+ <p data-a="2.2">Bull flags. Engulfing candles. MACD crosses.</p>
+ <p class="am" data-a="3.4">Did anyone ever show you the results?</p>
+</section>
+
+<section class="sc" data-s="5.2,11.2">
+ <div class="lab" data-a="5.4">So we tested them</div>
+ <h2 data-a="5.6">112 patterns. Fixed rules. Costs included.</h2>
+ <div class="stats">
+  <div data-a="7.0"><b class="mono" data-n="0,503,7.0,1.2">0</b><span>S&amp;P 500 stocks</span></div>
+  <div data-a="7.6"><b class="mono" data-n="0,4289088,7.6,1.8">0</b><span>trades</span></div>
+  <div data-a="8.2"><b class="mono" data-n="0,319,8.2,1.2">0</b><span>pattern &amp; timeframe results</span></div>
+ </div>
+</section>
+
+<section class="sc" data-s="11.2,19.2">
+ <div class="lab" data-a="11.4">The result</div>
+ <div class="huge" data-a="11.6"><span data-n="0,67,11.8,1.6">0</span>%</div>
+ <h2 data-a="13.0" style="margin-top:20px">of judged setups show no edge after costs.</h2>
+ <div id="grid" data-a="13.6"></div>
+ <div class="key" data-a="14.0"><span><i style="background:var(--down)"></i>No edge · 209</span><span><i style="background:var(--amber)"></i>Mixed · 27</span><span><i style="background:var(--up)"></i>Confirmed · 74</span></div>
+</section>
+
+<section class="sc" data-s="19.2,27.6">
+ <div class="lab" data-a="19.4">Recognise any of these?</div>
+ <h2 data-a="19.6">Daily charts, S&amp;P 500, after costs:</h2>
+ <div class="rows">
+  <div class="row" data-a="20.6"><div><b>Bearish Engulfing</b><small>53,520 trades · −0.13R each</small></div><span class="stamp" data-a="21.0">NO EDGE</span></div>
+  <div class="row" data-a="21.4"><div><b>Shooting Star</b><small>42,836 trades · −0.16R each</small></div><span class="stamp" data-a="21.8">NO EDGE</span></div>
+  <div class="row" data-a="22.2"><div><b>MACD Bear Cross</b><small>82,718 trades · −0.15R each</small></div><span class="stamp" data-a="22.6">NO EDGE</span></div>
+  <div class="row" data-a="23.0"><div><b>Inside Bar Breakout</b><small>115,145 trades · +0.04R each</small></div><span class="stamp" data-a="23.4">NO EDGE</span></div>
+  <div class="row" data-a="23.8"><div><b>Hammer</b><small>38,129 trades · +0.02R each</small></div><span class="stamp" data-a="24.2">NO EDGE</span></div>
+ </div>
+ <p data-a="25.0">Not one of <b class="mono" style="color:#fff">157</b> short setups held up.</p>
+</section>
+
+<section class="sc" data-s="27.6,35.4">
+ <div class="lab" data-a="27.8">And it gets worse</div>
+ <h2 data-a="28.0">The 74 that passed? Live, in a falling market, they lost.</h2>
+ <div class="stats">
+  <div data-a="30.2"><b class="mono">201</b><span>live signals closed</span></div>
+  <div data-a="30.8"><b class="mono">11%</b><span>hit their target</span></div>
+  <div data-a="31.4"><b class="mono dn">−0.77R</b><span>average per trade</span></div>
+ </div>
+ <p class="am" data-a="32.6">A good pattern at the wrong time is still a loss.</p>
+</section>
+
+<section class="sc" data-s="35.4,48.6">
+ <div class="lab" data-a="35.6">Every Sunday, four pages</div>
+ <div class="pages">
+  <img class="shot" src="../../../docs/scorecard/img/issue-brief.webp" data-a="35.8,40.0">
+  <img class="shot" src="../../../docs/scorecard/img/issue-board.webp" data-a="40.0,44.2">
+  <img class="shot" src="../../../docs/scorecard/img/issue-scorecard.webp" data-a="44.2,48.6">
+ </div>
+ <div style="position:relative;height:520px">
+  <div class="step" style="position:absolute;inset:0 0 auto 0" data-a="36.2,40.0"><span>01</span><b>Longs ON or OFF.<em>One line tells you if the trend is with you this week.</em></b></div>
+  <div class="step" style="position:absolute;inset:0 0 auto 0" data-a="40.4,44.2"><span>02</span><b>Every setup, graded.<em>Confirmed, Promising or No edge, with stop and target.</em></b></div>
+  <div class="step" style="position:absolute;inset:0 0 auto 0" data-a="44.6,48.6"><span>03</span><b>We grade ourselves.<em>Last week’s signals scored in public. Losses included.</em></b></div>
+ </div>
+</section>
+
+<section class="sc" data-s="48.6,57">
+ <div class="lab" data-a="48.8">Swing Scorecard</div>
+ <div class="price" data-a="49.0">$1</div>
+ <p data-a="50.0" style="margin-top:24px">for the first month, then <b style="color:#fff" id="renew">$5</b> a month. Cancel any time.</p>
+ <div class="incl">
+  <div data-a="51.0"><span>01</span>The four-page issue every Sunday</div>
+  <div data-a="51.4"><span>02</span>62-page backtested pattern playbook</div>
+  <div data-a="51.8"><span>03</span>13-page printable trading journal</div>
+ </div>
+ <div class="cta" data-a="52.8">Read issue 001 free</div>
+</section>
+
+<div class="foot">Educational research, not investment advice. Backtests are hypothetical. Past results do not predict future results.</div>
+<div class="bar" id="bar"></div>
+<script>
+const DUR=57, RENEWAL="$5"; document.getElementById('renew').textContent=RENEWAL;
+// verdict grid: 319 cells, 74 confirmed, the rest failed, shuffled with a fixed seed
+const g=document.getElementById('grid');let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const cells=[...Array(310)].map((_,i)=>i<74?1:i<101?2:0);for(let i=cells.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[cells[i],cells[j]]=[cells[j],cells[i]]}
+cells.forEach(ok=>{const c=document.createElement('i');c.dataset.ok=ok;g.appendChild(c)});
+const cl=(x)=>Math.max(0,Math.min(1,x)), ease=x=>1-Math.pow(1-cl(x),3);
+function render(t){
+ document.querySelectorAll('.sc').forEach(s=>{const [a,b]=s.dataset.s.split(',').map(Number);const on=t>=a&&t<b;s.style.visibility=on?'visible':'hidden';
+  s.style.opacity=on?cl((b-t)/0.35):0});
+ document.querySelectorAll('[data-a]').forEach(e=>{const [a,b]=e.dataset.a.split(',').map(Number);const k=ease((t-a)/0.45)*(b?cl((b-t)/0.3):1);
+  e.style.opacity=k;e.style.transform=`translateY(${(1-ease((t-a)/0.45))*28}px)`});
+ document.querySelectorAll('[data-n]').forEach(e=>{const [f,to,s,d]=e.dataset.n.split(',').map(Number);e.textContent=Math.round(f+(to-f)*ease((t-s)/d)).toLocaleString('en-US')});
+ [...g.children].forEach((c,i)=>{const k=cl((t-14.0-i*0.008)/0.25);c.style.background=k>0?(c.dataset.ok==1?'#0ecb81':c.dataset.ok==2?'#f0b90b':'#f6465d'):'#2b3139';c.style.opacity=.35+.65*k});
+ document.getElementById('bar').style.width=(100*t/DUR)+'%';
+ const s=Math.floor(t);document.getElementById('clock').textContent='0:'+String(s).padStart(2,'0');
+}
+window.render=render;window.DUR=DUR;render(0);document.body.dataset.ready=1;
+</script></body></html>

@@ -11,6 +11,7 @@ Three readers: the owner, the agent on the owner's computer, and any later cloud
 | Free sample issue (4 pages) | `docs/scorecard/Swing-Scorecard-001.pdf` | Built, linked from the page |
 | Pattern Terminal playbook (62 pages) | built by `build2.py`, not in the repo | Built this session and sent to the owner in chat |
 | Trading Journal (13 printable pages) | built by `build_journal.py`, not in the repo | Same |
+| Promo video (57 s, 1080×1920, silent, captions on screen) | `docs/scorecard/swing-scorecard-promo.mp4`, built by `video/record.js` | Built. Follows problem → proof → product. Shows "$5 a month": change `RENEWAL` in `video/promo.html` and re-render if the price changes. Not yet posted anywhere. |
 | Live record | `data/ledger.csv` | 2,121 closed signals scored, 12 Oct to 8 Dec 2026 |
 | Name | "Swing Scorecard" | **Sample.** Chosen from naming research after the owner rejected "UMBRA". Owner has not confirmed it. Trademark, domain and handles NOT checked. |
 | Tests | `pytest tests/ --ignore=tests/test_api.py` | 89 pass (`test_api.py` fails to import for an unrelated, older reason) |
