@@ -34,7 +34,7 @@ spy-wave-scanner/
 │   ├── index.html                     # Latest generated dashboard
 │   ├── latest.json                    # Machine-readable snapshot of the latest run
 │   └── archive/                       # One HTML per run, YYYY-MM-DD-<slot>.html
-│   └── umbra/                         # UMBRA Weekly sales page (static): index.html, img/*.webp, free sample issue PDF
+│   └── scorecard/                     # Swing Scorecard ($1 newsletter) sales page (static): index.html, img/*.webp, free sample issue PDF
 │
 ├── src/
 │   ├── __init__.py
@@ -68,7 +68,7 @@ spy-wave-scanner/
 │                                      # cockpit.py (Glass Cockpit front page -> docs/patterns/index.html; report.py -> classic.html),
 │                                      # feed.py (latest.json signal feed for other apps), data.py load_ccxt (crypto via CCXT/coinbase)
 │                                      # reportcard.py (Pattern Report Card: free landing page + full print-ready report from verdicts.csv)
-│   ├── umbra/                         # $1 newsletter: product generators (issue, playbook, journal), data/, DESIGN.md, HANDOFF.md (launch steps for the next agent)
+│   ├── newsletter/                    # Swing Scorecard: HANDOFF.md (launch state + next steps — read first), product generators, data/, DESIGN.md
 │   ├── INTEGRATION.md                 # Brief for the agent wiring the local paper-trading simulator to latest.json
 │   ├── pyproject.toml                 # pip-installable: pip install "patternscope[data] @ git+...#subdirectory=patternscope"
 │

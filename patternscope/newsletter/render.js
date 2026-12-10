@@ -4,5 +4,5 @@ await p.goto('file://'+__dirname+'/playbook2.html',{waitUntil:'networkidle'});aw
 const info=await p.evaluate(()=>[...document.querySelectorAll('.page')].map((s,i)=>{const b=s.querySelector('.bd'),q=s.getBoundingClientRect();let over=0,wide=0;b.querySelectorAll('*').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&!e.closest('svg')){over=Math.max(over,r.bottom-(q.bottom-22));wide=Math.max(wide,r.right-(q.right-20))}});return [i+1,Math.round(over),Math.round(wide),b.scrollHeight-b.clientHeight]}).filter(x=>x[1]>0||x[2]>0||x[3]>1));
 console.log('pages',await p.locator('.page').count(),'overflow',JSON.stringify(info),'font',await p.evaluate(()=>document.fonts.check('12px "JetBrains Mono"')),errs.slice(0,3));
 for(const i of (process.argv[2]||'1,2,4,6,7').split(',')){await p.locator('.page').nth(i-1).screenshot({path:`p${i}.png`})}
-if(process.argv[3]){await p.pdf({path:'UMBRA-Pattern-Terminal.pdf',width:'11in',height:'8.5in',printBackground:true})}
+if(process.argv[3]){await p.pdf({path:'Swing-Scorecard-Pattern-Terminal.pdf',width:'11in',height:'8.5in',printBackground:true})}
 await b.close()})()

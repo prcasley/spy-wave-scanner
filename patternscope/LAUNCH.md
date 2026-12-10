@@ -1,3 +1,5 @@
+> **Out of date.** This kit was for the earlier pay-what-you-want report card. The current plan is the $1 newsletter: see `patternscope/newsletter/HANDOFF.md`.
+
 # Pattern Report Card — launch kit
 
 The product: a pay-what-you-want report built from the weekly S&P 500 validation.

@@ -1,8 +1,8 @@
-# UMBRA — Design System
+# Swing Scorecard — Design System
 
 Reference: professional market-data terminals and institutional research reports. Tokens are adapted
 from the Binance DESIGN.md (awesome-design-md) dark/light pair; structure follows research-report
-conventions (numbered exhibits, source lines, contents page). This file is binding for every UMBRA product.
+conventions (numbered exhibits, source lines, contents page). This file is binding for every Swing Scorecard product.
 
 ## Principles
 1. Data first. Every page leads with a real figure, table or chart. No decoration without data.

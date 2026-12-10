@@ -1,7 +1,7 @@
 import os as _os
 HERE=_os.path.dirname(_os.path.abspath(__file__))
 ROOT=_os.path.abspath(HERE+"/../..")
-"""Build the UMBRA Pattern Terminal playbook (HTML -> PDF) from PatternScope's published tables."""
+"""Build the Swing Scorecard Pattern Terminal playbook (HTML -> PDF) from PatternScope's published tables."""
 import json, re, sys
 import pandas as pd
 REPO = ROOT

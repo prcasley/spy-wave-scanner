@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" style="color-scheme:dark"><head><meta charset="utf-8"><title>UMBRA Weekly</title>
+<!doctype html><html lang="en" style="color-scheme:dark"><head><meta charset="utf-8"><title>Swing Scorecard</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">/*CSS*/<style>.ex:has(>.plot){flex:1}.kv b{font-size:24px;white-space:nowrap}</style></head><body><div id="root"></div><script>
 const D=/*__DATA__*/null;
 const C={up:'#0ecb81',dn:'#f6465d',am:'#f0b90b',ink:'#eaecef',mu:'#848e9c',hair:'#2b3139',strong:'#fff',panel:'#12161c'};
@@ -8,7 +8,7 @@ const sg=(x,d=2)=>(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(d);const R=x=>x==nu
 const N=x=>x==null?'–':x.toLocaleString('en-US');const tag=v=>`<span class=tag style="--c:${VC[v]}">${v}</span>`;
 const px=v=>v>=1000?v.toFixed(0):v>=100?v.toFixed(1):v>=1?v.toFixed(2):v.toFixed(4);
 let pg=0,exn=0;const total=4;
-function page(code,title,body){pg++;exn=0;return `<section class=page><div class=hd><span class=mk></span><b>UMBRA</b><span>Weekly</span><span class=code>${code}</span><span>${title}</span><span class=sp></span><span>Issue ${String(D.issue).padStart(3,'0')} · ${D.week}</span><b>${String(pg).padStart(2,'0')} / ${String(total).padStart(2,'0')}</b></div><div class=bd>${body}</div><div class=ft><b>01</b>Brief <b>02</b>Board <b>03</b>Charts <b>04</b>Scorecard<span class=sp></span>Educational research, not personal advice. Hypothetical figures do not predict results.</div></section>`}
+function page(code,title,body){pg++;exn=0;return `<section class=page><div class=hd><span class=mk></span><b>SWING SCORECARD</b><span>Weekly</span><span class=code>${code}</span><span>${title}</span><span class=sp></span><span>Issue ${String(D.issue).padStart(3,'0')} · ${D.week}</span><b>${String(pg).padStart(2,'0')} / ${String(total).padStart(2,'0')}</b></div><div class=bd>${body}</div><div class=ft><b>01</b>Brief <b>02</b>Board <b>03</b>Charts <b>04</b>Scorecard<span class=sp></span>Educational research, not personal advice. Hypothetical figures do not predict results.</div></section>`}
 function ex(title,inner,src){exn++;return `<div class=ex><div class=t><b>EXHIBIT ${pg+1}.${exn}</b><span>${title}</span></div>${inner}${src?`<div class=src>${src}</div>`:''}</div>`}
 const longsOn=D.regime.every(r=>r.above),W=D.wk;let OUT='';
 OUT+=page('BRIEF','The week in one page',`<div style="display:flex;align-items:flex-end;gap:16px"><div><div class=lab>Issue ${String(D.issue).padStart(3,'0')} · ${D.week} · data to ${D.data}</div><h1>${longsOn?'Trend is up. Long setups are in play.':'Trend is down. Long setups are switched off.'}</h1></div><span class=sp></span><span class=stamp style="--c:${longsOn?C.up:C.dn};margin-bottom:6px">Longs ${longsOn?'on':'off'}</span></div>
