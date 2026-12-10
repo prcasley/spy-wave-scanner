@@ -1,14 +1,17 @@
+import os as _os
+HERE=_os.path.dirname(_os.path.abspath(__file__))
+ROOT=_os.path.abspath(HERE+"/../..")
 """Build the UMBRA Pattern Terminal playbook (HTML -> PDF) from PatternScope's published tables."""
 import json, re, sys
 import pandas as pd
-REPO = "/home/user/spy-wave-scanner"
+REPO = ROOT
 sys.path.insert(0, REPO + "/patternscope")
 from patternscope.guide_content import G  # noqa
 
 v = pd.read_csv(REPO + "/docs/patterns/validation/verdicts.csv")
 meta = pd.read_csv(REPO + "/docs/patterns/validation/meta.csv").iloc[0].to_dict()
 ps = pd.read_csv(REPO + "/docs/patterns/pattern_stats.csv")
-led = pd.read_csv("/tmp/claude-0/s/142553532922/scratchpad/tr/ledger.csv")
+led = pd.read_csv(HERE+"/data/ledger.csv")
 done = led[led.outcome.isin(["target", "stop", "timeout"])]
 js_src = open(REPO + "/patternscope/patternscope/guide.py", encoding="utf-8").read()
 draw_js = js_src[js_src.index("const COL="):js_src.index("document.getElementById('candleIntro')")]
@@ -52,7 +55,7 @@ for g in G:
             for s, x in lv.groupby("direction")] if len(lv) else []
     cards.append(dict(id=g["id"], title=g["title"], family=g["family"], what=g["what"], means=g["means"], trade=g["trade"],
                       draw=g["draw"], rows=rows, tier=tier, bestR=bestR, conf=conf, stocks=stocks, slabel=slabel, live=live))
-CH = {(c["ticker"], c["tf"]): c for c in json.load(open("/tmp/claude-0/s/142553532922/scratchpad/charts.json"))}
+CH = {(c["ticker"], c["tf"]): c for c in json.load(open(HERE+"/data/charts.json"))}
 HOLD = {"1h": 14, "1d": 20, "1wk": 26}
 def example(names):
     for tf in ("1d", "1wk", "1h"):
@@ -112,8 +115,8 @@ payload = dict(
     spy=[[pd.Timestamp(k[0], unit="s").strftime("%Y-%m-%d"), k[4]] for k in CH[("SPY", "1d")]["candles"] if k[0] >= pd.Timestamp("2026-10-12").timestamp()],
     built=pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d"), validated="2026-12-06",
 )
-html = open(sys.argv[1] if len(sys.argv)>1 else "template.html", encoding="utf-8").read().replace("/*__DRAW__*/", draw_js.replace("#22c55e","#0ecb81").replace("#ef4444","#f6465d").replace("#facc15","#f0b90b").replace("#a78bfa","#848e9c").replace("#8b5cf6","#eaecef").replace("#c4b5fd","#848e9c").replace("'Inter'","'IBM Plex Sans'").replace('font-family="Inter"','font-family="IBM Plex Sans"').replace('fill="#141418" stroke="#26262b"','fill="#0b0e11" stroke="#2b3139"').replace('rx="8"','rx="0"').replace('rx="2"','rx="0"')).replace("/*__DATA__*/null", json.dumps(payload))
-open(sys.argv[2] if len(sys.argv)>2 else "playbook.html", "w", encoding="utf-8").write(html)
+html = open(sys.argv[1] if len(sys.argv)>1 else HERE+"/template2.html", encoding="utf-8").read().replace("/*__DRAW__*/", draw_js.replace("#22c55e","#0ecb81").replace("#ef4444","#f6465d").replace("#facc15","#f0b90b").replace("#a78bfa","#848e9c").replace("#8b5cf6","#eaecef").replace("#c4b5fd","#848e9c").replace("'Inter'","'IBM Plex Sans'").replace('font-family="Inter"','font-family="IBM Plex Sans"').replace('fill="#141418" stroke="#26262b"','fill="#0b0e11" stroke="#2b3139"').replace('rx="8"','rx="0"').replace('rx="2"','rx="0"')).replace("/*__DATA__*/null", json.dumps(payload))
+open(sys.argv[2] if len(sys.argv)>2 else HERE+"/playbook2.html", "w", encoding="utf-8").write(html)
 print("examples", sum(1 for c in cards if c["ex"]), pd.Series([c["ex"]["out"] for c in cards if c["ex"]]).value_counts().to_dict())
 print("cards", len(cards), "tiers", pd.Series([c["tier"] for c in cards]).value_counts().sort_index().to_dict(),
       "max rows", max(len(c["rows"]) for c in cards), "max stocks", max(len(c["stocks"]) for c in cards))

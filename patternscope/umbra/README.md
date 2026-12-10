@@ -1,17 +1,34 @@
-# UMBRA Weekly — product generators (PROTOTYPE)
+# UMBRA Weekly — product generators
 
-Scripts that built the three PDFs sold with the $1 newsletter. They were written in a
-one-off session and still read inputs from that session's temp folder, so they are
-**not runnable as-is**: point the hard-coded paths at your own copies first.
+Builds the three PDFs that go with the $1 newsletter. **Read `HANDOFF.md` first** if you
+are an agent picking this work up.
 
-| File | Builds |
+## Rebuild (run from this folder)
+
+Needs Python with pandas, and Node with Playwright + Chromium (`npx playwright install chromium`).
+
+```bash
+python build_weekly.py  && node rj.js weekly.html  1056 816  Weekly-001.pdf      11in  8.5in ""
+python build2.py        && node render.js 1 pdf            # -> UMBRA-Pattern-Terminal.pdf (62 pages)
+python build_journal.py && node rj.js journal.html 816  1056 Trading-Journal.pdf 8.5in 11in  ""
+```
+
+Each renderer prints a page count and an `overflow` list; the list should be empty
+(the playbook reports `[[1,0,20,0]]`: the cover chart bleeds off the page on purpose).
+Built HTML, PDFs and PNGs are git-ignored: this repo is public, so the paid PDFs must
+never be committed. Only the free sample issue lives in `docs/umbra/`.
+
+## Files
+
+| File | What it is |
 |---|---|
-| `score.py` | Live ledger: scores every published signal in `docs/patterns/latest.json` history (single results capped at +3R) |
-| `build_weekly.py` + `weekly_t.html` | The 4-page weekly issue |
-| `build2.py` + `template2.html` + `render.js` | Pattern Terminal playbook (62 pages) |
-| `build_journal.py` + `rj.js` | Trading Journal (13 pages) |
-| `DESIGN.md` | The visual rules every page and the site follow |
+| `build_weekly.py` + `weekly_t.html` | 4-page weekly issue, from `docs/patterns/latest.json` |
+| `build2.py` + `template2.html` + `render.js` | Pattern Terminal playbook |
+| `build_journal.py` + `rj.js` | Trading Journal |
+| `score.py` | Rebuilds `data/ledger.csv` (live record; single results capped at +3R, raw kept in `R_raw`) |
+| `data/ledger.csv` | Every published signal, scored. 2,121 closed, 12 Oct to 8 Dec 2026 |
+| `data/charts.json` | Candles for the charts, taken from the cockpit page on 9 Dec 2026 |
+| `data/signals_all.json` | Signals collected from the git history of `docs/patterns/latest.json` |
+| `DESIGN.md` | Visual rules for every page and the site |
 
-The sales page is `docs/umbra/index.html`. To switch checkout on, set `SUBSCRIBE_URL`
-and `RENEWAL_PRICE` at the bottom of that file. The paid PDFs are deliberately not in
-this public repo; only the free sample issue is (`docs/umbra/UMBRA-Weekly-001.pdf`).
+`score.py` has not been re-run from this folder; the other three scripts have.

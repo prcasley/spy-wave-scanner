@@ -1,6 +1,9 @@
+import os as _os
+HERE=_os.path.dirname(_os.path.abspath(__file__))
+ROOT=_os.path.abspath(HERE+"/../..")
 import pandas as pd
 from html import escape as e
-v = pd.read_csv("/home/user/spy-wave-scanner/docs/patterns/validation/verdicts.csv")
+v = pd.read_csv(ROOT+"/docs/patterns/validation/verdicts.csv")
 TF = {"1h": "Hourly", "1d": "Daily", "1wk": "Weekly"}
 sg = lambda x, d=2: "–" if pd.isna(x) else ("+" if x > 0 else "−" if x < 0 else "") + f"{abs(x):.{d}f}"
 CSS = """
@@ -85,5 +88,5 @@ n = v[v.verdict == "No edge"].sort_values("uni_n", ascending=False).head(36)
 P.append(page("REF C", head("Backtest reference", "36 popular setups with no edge") + ref(n) + "<p class=mu>Ranked by number of trades, so the least room for luck. No short setup was confirmed on any timeframe.</p>"))
 P.append(page("METH", head("Method and limits", "Where the numbers come from") + """<div class=num><div><span><b>Whole index.</b> 503 S&amp;P 500 stocks on hourly, daily and weekly bars.</span></div><div><span><b>Fixed rules.</b> Enter at the next bar’s open. Stop and target checked bar by bar. Both in one bar counts as a loss.</span></div><div><span><b>Costs charged.</b> Commission and slippage on every entry and exit.</span></div><div><span><b>Out-of-sample.</b> Results must hold on a recent period kept apart from the older data.</span></div><div><span><b>Luck filter.</b> A false-discovery-rate correction removes results that are likely to be chance.</span></div></div>""" + sec("LIMITS", "What the backtest cannot tell you") + "<div class=num><div><span>The index list is today’s members. Companies that were dropped are missing, which flatters long results.</span></div><div><span>Hourly history is about two years. Daily and weekly go back to each stock’s listing.</span></div><div><span>A backtest describes the past. The live record in the last eight weeks went against the confirmed setups.</span></div></div><span class=sp></span><p class=mu>Educational tool, not investment advice. Backtests are hypothetical, are prepared with the benefit of hindsight and do not predict future returns. Trading involves risk of loss. You are responsible for your own decisions.</p>"))
 assert len(P) == TOTAL, len(P)
-open("journal.html", "w").write("<!doctype html><html lang=en><head><meta charset=utf-8><title>UMBRA Trading Journal</title><link href='https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap' rel=stylesheet><style>" + CSS + "</style></head><body>" + "".join(P) + "</body></html>")
+open(HERE+"/journal.html", "w").write("<!doctype html><html lang=en><head><meta charset=utf-8><title>UMBRA Trading Journal</title><link href='https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap' rel=stylesheet><style>" + CSS + "</style></head><body>" + "".join(P) + "</body></html>")
 print("journal pages", len(P), "confirmed", len(c))

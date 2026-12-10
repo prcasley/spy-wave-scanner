@@ -68,7 +68,7 @@ spy-wave-scanner/
 │                                      # cockpit.py (Glass Cockpit front page -> docs/patterns/index.html; report.py -> classic.html),
 │                                      # feed.py (latest.json signal feed for other apps), data.py load_ccxt (crypto via CCXT/coinbase)
 │                                      # reportcard.py (Pattern Report Card: free landing page + full print-ready report from verdicts.csv)
-│   ├── umbra/                         # PROTOTYPE — UMBRA Weekly product generators (issue, playbook, journal) + DESIGN.md; see its README
+│   ├── umbra/                         # $1 newsletter: product generators (issue, playbook, journal), data/, DESIGN.md, HANDOFF.md (launch steps for the next agent)
 │   ├── INTEGRATION.md                 # Brief for the agent wiring the local paper-trading simulator to latest.json
 │   ├── pyproject.toml                 # pip-installable: pip install "patternscope[data] @ git+...#subdirectory=patternscope"
 │

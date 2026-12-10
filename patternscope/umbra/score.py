@@ -1,6 +1,9 @@
+import os as _os
+HERE=_os.path.dirname(_os.path.abspath(__file__))
+ROOT=_os.path.abspath(HERE+"/../..")
 import subprocess, json, re, sys, collections, datetime as dt
 import pandas as pd
-SP='/tmp/claude-0/s/142553532922/scratchpad/'
+SP=HERE+'/data/'
 # 1. stitch candles from every published cockpit
 revs=subprocess.check_output(['git','log','--reverse','--format=%H','origin/main','--','docs/patterns/index.html'],text=True).split()
 bars=collections.defaultdict(dict)
@@ -49,7 +52,7 @@ for s in sig:
         rows.append({**{k:s[k] for k in('id','ticker','market','tf','pattern','direction','signal_time','stop','target','verdict','grade','published','commit','hist_expectancy_R')},'entry':entry,'exit':exitp,'outcome':out,'R':R,'bars':held})
     else:
         rows.append({**{k:s[k] for k in('id','ticker','market','tf','pattern','direction','signal_time','stop','target','verdict','grade','published','commit','hist_expectancy_R')},'entry':None,'exit':None,'outcome':'pending','R':None,'bars':0})
-df=pd.DataFrame(rows); df.to_csv(SP+'tr/ledger.csv',index=False)
+df=pd.DataFrame(rows); df.to_csv(SP+'ledger.csv',index=False)
 print('scored',len(df),'nomatch',nomatch); print(df.outcome.value_counts().to_dict())
 done=df[df.outcome.isin(['target','stop','timeout'])]
 def agg(g): return pd.Series(dict(n=len(g),win=round(100*(g.outcome=='target').mean(),1),pos=round(100*(g.R>0).mean(),1),avgR=round(g.R.mean(),3),totR=round(g.R.sum(),1)))

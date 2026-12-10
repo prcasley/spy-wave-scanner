@@ -1,8 +1,11 @@
+import os as _os
+HERE=_os.path.dirname(_os.path.abspath(__file__))
+ROOT=_os.path.abspath(HERE+"/../..")
 import json, pandas as pd
-SP="/tmp/claude-0/s/142553532922/scratchpad/"
-feed=json.load(open("/home/user/spy-wave-scanner/docs/patterns/latest.json"))
+SP=HERE+"/data/"
+feed=json.load(open(ROOT+"/docs/patterns/latest.json"))
 CH={(c["ticker"],c["tf"]):c for c in json.load(open(SP+"charts.json"))}
-led=pd.read_csv(SP+"tr/ledger.csv")
+led=pd.read_csv(SP+"ledger.csv")
 def regime(t):
     ca=CH[(t,"1d")]["candles"]; cl=pd.Series([k[4] for k in ca]); ma=cl.rolling(50).mean()
     d=[pd.Timestamp(k[0],unit="s").strftime("%Y-%m-%d") for k in ca]
@@ -33,7 +36,7 @@ payload=dict(issue=1,week="Week of 8 December 2026",data=feed["generated_utc"][:
      rows=[dict(t=r.ticker,p=r.pattern,tf=r.tf,d=r.direction,o=r.outcome,R=round(r.R,2),v=r.verdict,dt=r.signal_time[:10]) for r in wk.sort_values("signal_time",ascending=False).head(18).itertuples()],
      frm=wk.signal_time.str[:10].min(),to=mx),
   curve={k:[[d,round(float(x),1)] for d,x in done[done.direction==k].assign(day=done.signal_time.str[:10]).groupby("day").R.sum().cumsum().items()] for k in("long","short")})
-t=open("../v2/template2.html").read()
+t=open(HERE+"/template2.html").read()
 css=t[t.index("<style>"):t.index("</style>")+8]; fn=t[t.index("const T=(x,y,s,o={})"):t.index("document.fonts.ready.then")]
-html=open("weekly_t.html").read().replace("/*CSS*/",css).replace("/*FN*/",fn).replace("/*__DATA__*/null",json.dumps(payload))
-open("weekly.html","w").write(html); print("board",len(sig),vc,"picks",[p["ticker"] for p in picks],"week",payload["wk"]["all"],payload["wk"]["frm"],[ (r["t"],r["above"],r["gap"]) for r in payload["regime"]])
+html=open(HERE+"/weekly_t.html").read().replace("/*CSS*/",css).replace("/*FN*/",fn).replace("/*__DATA__*/null",json.dumps(payload))
+open(HERE+"/weekly.html","w").write(html); print("board",len(sig),vc,"picks",[p["ticker"] for p in picks],"week",payload["wk"]["all"],payload["wk"]["frm"],[ (r["t"],r["above"],r["gap"]) for r in payload["regime"]])
