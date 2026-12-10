@@ -37,6 +37,8 @@ jobs:
           set -o pipefail
           python scan.py --out output 2>&1 | tee output/run_log.txt
       - name: Commit report
+        env:
+          PATTERNSCOPE_PAY_URL: ${{ vars.PATTERNSCOPE_PAY_URL }}
         if: always()
         run: |
           git config user.name  "patternscope bot"
@@ -52,6 +54,7 @@ jobs:
             cp patternscope/output/latest.json docs/patterns/latest.json
             cp patternscope/output/pattern_stats.csv docs/patterns/
             [ -f patternscope/output/live_signals.csv ] && cp patternscope/output/live_signals.csv docs/patterns/ || true
+            python patternscope/reportcard.py --validation docs/patterns/validation --out docs/patterns || true
             git add docs/patterns
             git diff --staged --quiet && break
             git commit -q -m "patterns: $(date -u +%Y-%m-%d\ %H:%M)"

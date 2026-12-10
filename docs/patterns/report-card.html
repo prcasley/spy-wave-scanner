@@ -1,0 +1,51 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>The Pattern Report Card — which chart patterns actually work</title><meta name=description content="112 chart patterns backtested on 503 S&amp;P 500 stocks. 67% show no edge."><meta property='og:title' content="The Pattern Report Card — which chart patterns actually work"><meta property='og:description' content="112 chart patterns backtested on 503 S&amp;P 500 stocks. 67% show no edge."><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link href='https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono:wght@400;700&display=swap' rel=stylesheet><style>
+:root{--bg:#16191d;--panel:#0d0f12;--line:#2a2f36;--ink:#f5f7fa;--dim:#aab2bd;--grn:#39e27a;--red:#ff4b4b;--cyn:#3fd0ff}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 B612,system-ui,sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:28px 18px 70px}a{color:var(--cyn)}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.12;margin:.2em 0 .35em}h2{font-size:22px;margin:44px 0 10px}
+.kick{color:var(--cyn);font-size:13px;letter-spacing:.12em;text-transform:uppercase}.lede{font-size:19px;color:var(--dim);max-width:60ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:26px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.stat b{display:block;font:700 30px/1.1 'B612 Mono',monospace}.stat span{color:var(--dim);font-size:13.5px}
+.bar{display:flex;height:26px;border-radius:6px;overflow:hidden;margin:10px 0}.bar i{display:block;min-width:2px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--dim)}.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.tw{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{padding:8px 10px;text-align:left;border-bottom:1px solid #1d2126;white-space:nowrap}
+th{color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.05em}tr:last-child td{border-bottom:0}
+.n{text-align:right;font-family:'B612 Mono',monospace}.nm{font-weight:700;white-space:normal}.pos{color:var(--grn)}.neg{color:var(--red)}
+.vd{border:1px solid var(--c);color:var(--c);border-radius:4px;padding:1px 7px;font-size:12.5px}
+.cta{margin:34px 0;padding:24px;border-radius:14px;background:linear-gradient(160deg,#1f5e3a,#123a25);border:1px solid #2f8f57}
+.cta h2{margin:0 0 6px}.cta p{margin:6px 0;color:#d8efe2}
+.buy{display:inline-block;margin-top:12px;padding:13px 22px;border-radius:9px;background:var(--grn);color:#04130a;font-weight:700;text-decoration:none;font-size:17px}
+.fine{color:var(--dim);font-size:13px;margin-top:34px;border-top:1px solid var(--line);padding-top:14px}
+ul{padding-left:20px}li{margin:5px 0}dt{font-weight:700;margin-top:10px}dd{margin:2px 0 0;color:var(--dim)}
+@media print{:root{--bg:#fff;--panel:#fff;--line:#bbb;--ink:#000;--dim:#333;--grn:#0a7a3a;--red:#b00020;--cyn:#005a8c}
+ html,body{font-size:11.5px}.wrap{max-width:none;padding:0}.tw{border:0;overflow:visible}th,td{padding:3px 6px;border-bottom:1px solid #ddd}
+ h2{break-after:avoid}tr{break-inside:avoid}.vd{border:0;padding:0;color:#000}.stat{border:1px solid #bbb}.noprint{display:none}}
+@page{margin:14mm 12mm}
+</style></head><body><div class=wrap>
+<div class=kick>PatternScope · updated weekly · built 2026-12-10</div>
+<h1>We tested 112 chart patterns on the whole S&amp;P 500. 67% show no edge.</h1>
+<p class=lede>Hammers, head &amp; shoulders, golden crosses, bull flags, gap fills. Every textbook pattern, traded by a fixed
+rule on 503 stocks, charged real trading costs, then checked against recent data it was never tuned on.</p>
+<div class=stats><div class=stat><b>112</b><span>patterns tested</span></div><div class=stat><b>503</b><span>S&P 500 stocks</span></div><div class=stat><b>4.29M</b><span>backtested trades</span></div><div class=stat><b>67%</b><span>showed no usable edge</span></div><div class=stat><b>74</b><span>of 319 pattern × timeframe combos confirmed</span></div></div><div class=bar role=img aria-label='Verdict breakdown'><i style='flex:74;background:#39e27a' title='Confirmed: 74'></i><i style='flex:13;background:#3fd0ff' title='Promising: 13'></i><i style='flex:14;background:#ffb627' title='Watchlist only: 14'></i><i style='flex:7;background:#f062ff' title='Faded out-of-sample: 7'></i><i style='flex:3;background:#ff8a3d' title='Costs kill it: 3'></i><i style='flex:199;background:#ff4b4b' title='No edge: 199'></i><i style='flex:9;background:#6f7782' title='Too few trades: 9'></i></div><div class=key><span><i style='background:#39e27a'></i>Confirmed 74</span><span><i style='background:#3fd0ff'></i>Promising 13</span><span><i style='background:#ffb627'></i>Watchlist only 14</span><span><i style='background:#f062ff'></i>Faded out-of-sample 7</span><span><i style='background:#ff8a3d'></i>Costs kill it 3</span><span><i style='background:#ff4b4b'></i>No edge 199</span><span><i style='background:#6f7782'></i>Too few trades 9</span></div><p><b>Not one bearish pattern survived.</b> 157 short setups had enough trades to judge — shooting stars, bearish engulfings, death crosses, head &amp; shoulders — and none made money after costs on both the old and the recent data.</p>
+<h2>Five that held up</h2>
+<div class=tw><table><tr><th>Timeframe</th><th>Pattern</th><th>Side</th><th class=n>Trades</th><th class=n>Hit target</th><th class=n>Avg / trade</th><th class=n>Recent data</th></tr><tr><td>Weekly</td><td class=nm>Bullish Kicker</td><td>long</td><td class=n>88</td><td class=n>41%</td><td class='n pos'>+0.55R</td><td class=n>+0.55R</td></tr><tr><td>Weekly</td><td class=nm>Symmetrical Triangle (break ↑)</td><td>long</td><td class=n>1,406</td><td class=n>18%</td><td class='n pos'>+0.45R</td><td class=n>+0.28R</td></tr><tr><td>Weekly</td><td class=nm>Bullish RSI Divergence</td><td>long</td><td class=n>1,241</td><td class=n>32%</td><td class='n pos'>+0.42R</td><td class=n>+0.40R</td></tr><tr><td>Weekly</td><td class=nm>Cup &amp; Handle</td><td>long</td><td class=n>147</td><td class=n>34%</td><td class='n pos'>+0.42R</td><td class=n>+0.26R</td></tr><tr><td>Weekly</td><td class=nm>Descending Triangle (break ↑)</td><td>long</td><td class=n>2,043</td><td class=n>32%</td><td class='n pos'>+0.41R</td><td class=n>+0.31R</td></tr></table></div>
+<h2>Popular patterns with no edge</h2>
+<p>These have the largest samples in the study, so there is the least room for luck.</p>
+<div class=tw><table><tr><th>Timeframe</th><th>Pattern</th><th>Side</th><th class=n>Trades</th><th class=n>Hit target</th><th class=n>Avg / trade</th><th class=n>Recent data</th></tr><tr><td>Daily</td><td class=nm>Gap Up → Go</td><td>long</td><td class=n>142,034</td><td class=n>48%</td><td class='n neg'>-0.07R</td><td class=n>-0.08R</td></tr><tr><td>Daily</td><td class=nm>Gap Up → Fill</td><td>short</td><td class=n>142,034</td><td class=n>47%</td><td class='n neg'>-0.11R</td><td class=n>-0.08R</td></tr><tr><td>Daily</td><td class=nm>NR7 Breakout ↑</td><td>long</td><td class=n>140,729</td><td class=n>35%</td><td class='n pos'>+0.03R</td><td class=n>+0.01R</td></tr><tr><td>Daily</td><td class=nm>Gap Down → Go</td><td>short</td><td class=n>134,705</td><td class=n>45%</td><td class='n neg'>-0.14R</td><td class=n>-0.11R</td></tr><tr><td>Daily</td><td class=nm>Gap Down → Fill</td><td>long</td><td class=n>134,705</td><td class=n>50%</td><td class='n neg'>-0.04R</td><td class=n>-0.06R</td></tr><tr><td>Daily</td><td class=nm>NR7 Breakdown ↓</td><td>short</td><td class=n>123,575</td><td class=n>29%</td><td class='n neg'>-0.16R</td><td class=n>-0.19R</td></tr><tr><td>Daily</td><td class=nm>Inside Bar Breakout ↑</td><td>long</td><td class=n>115,145</td><td class=n>33%</td><td class='n pos'>+0.04R</td><td class=n>+0.03R</td></tr><tr><td>Daily</td><td class=nm>Inside Bar Breakdown ↓</td><td>short</td><td class=n>101,047</td><td class=n>27%</td><td class='n neg'>-0.16R</td><td class=n>-0.17R</td></tr></table></div>
+<p style="color:var(--dim);font-size:14px">Avg / trade is the average result after costs, in units of the amount risked (R).
++0.25R means risking $100 per trade returned $25 on average. Recent data is the same figure on the held-back period.</p>
+<div class=cta><h2>The full Report Card</h2>
+<p>All 319 pattern × timeframe results in one printable report: the 74 confirmed setups ranked,
+every failure named, sample sizes, win rates, after-cost returns, and the recent-data check for each.</p>
+<p>Pay what you want. The research is open and re-run every week; what you pay keeps it running.</p></div>
+<h2>How each pattern was judged</h2>
+<ul><li><b>Whole index, not a watchlist</b> — 503 S&amp;P 500 stocks, hourly, daily and weekly bars.</li>
+<li><b>Fixed rules</b> — enter at the next bar's open; stop and target checked bar by bar; if both hit in one bar it counts as a loss.</li>
+<li><b>Costs charged</b> — commission and slippage on every entry and exit.</li>
+<li><b>Out-of-sample</b> — results must hold on a recent period kept separate from the older data.</li>
+<li><b>Multiple-testing correction</b> — testing hundreds of ideas finds lucky ones; a false-discovery-rate filter removes them.</li></ul>
+<p class=noprint><a href="index.html">Live cockpit</a> · <a href="guide.html">Pattern guide</a> ·
+<a href="https://github.com/prcasley/spy-wave-scanner/tree/main/patternscope">Source code</a></p>
+<p class=fine>Educational research, not investment advice. These are backtests: hypothetical results that do not predict future returns. The universe is today's S&P 500 members, so some survivorship bias remains, and a rising market flatters long setups. Trading involves risk of loss.</p></div></body></html>

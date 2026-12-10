@@ -69,3 +69,38 @@ def test_mixed_timezones_combine():
     b = synthetic("1d", 1200, seed=3)    # exchange daily: tz-aware
     res = combine([analyze(a, "SPY", "1d", TIMEFRAMES["1d"]), analyze(b, "BTC-USD", "1d", TIMEFRAMES["1d"])], TIMEFRAMES)
     assert len(res["stats"]) > 0
+
+
+def _verdict_table():
+    import pandas as pd
+    rows = [("1d", "Bull Flag", "LONG", 900, 30.0, 0.30, 0.28, "Confirmed"),
+            ("1d", "Cup & Handle", "LONG", 400, 35.0, 0.20, 0.10, "Confirmed"),
+            ("1d", "Shooting Star", "SHORT", 5000, 29.0, -0.16, -0.18, "No edge"),
+            ("1wk", "Hammer", "LONG", 3000, 36.0, 0.02, 0.01, "No edge"),
+            ("1h", "Morning Star", "LONG", 300, 33.0, -0.02, 0.02, "Costs kill it"),
+            ("1h", "Bullish Kicker", "LONG", 12, 40.0, 0.5, None, "Too few trades")]
+    return pd.DataFrame(rows, columns=["tf", "pattern", "direction", "uni_n", "uni_win", "uni_R_net", "oos_R_net", "verdict"])
+
+
+def test_reportcard_summary_counts():
+    from patternscope import reportcard
+    s = reportcard.summary(_verdict_table(), {"universe_tickers": 503, "universe_trades": 1000})
+    assert s["confirmed"] == 2 and s["combos"] == 6 and s["judged"] == 5
+    assert s["failed"] == 3 and s["failed_pct"] == 60
+    assert s["confirmed_short"] == 0 and s["short_tested"] == 1
+    assert list(reportcard.top_confirmed(_verdict_table()).pattern) == ["Bull Flag", "Cup & Handle"]
+    assert list(reportcard.most_traded_failures(_verdict_table()).pattern) == ["Shooting Star", "Hammer"]
+
+
+def test_reportcard_pages_render_and_pay_button():
+    from patternscope import reportcard
+    v, meta = _verdict_table(), {"universe_tickers": 503, "universe_trades": 1000}
+    off = reportcard.teaser(v, meta, pay_url="")
+    assert "class=buy" not in off and "Cup &amp; Handle" in off
+    assert "class=buy" not in reportcard.teaser(v, meta, pay_url="javascript:alert(1)")
+    on = reportcard.teaser(v, meta, pay_url="https://example.com/pay")
+    assert 'href="https://example.com/pay"' in on
+    page = reportcard.full(v, meta)
+    for name in v.pattern:
+        assert name.replace("&", "&amp;") in page
+    assert "Too few trades" in page and "not investment advice" in page

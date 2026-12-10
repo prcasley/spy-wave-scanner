@@ -37,6 +37,8 @@ jobs:
           TWELVEDATA_KEY: ${{ secrets.TWELVEDATA_KEY }}
         run: python validate.py --out output --limit ${{ inputs.limit || '0' }}
       - name: Publish tables + pages
+        env:
+          PATTERNSCOPE_PAY_URL: ${{ vars.PATTERNSCOPE_PAY_URL }}
         run: |
           git config user.name  "patternscope bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -48,6 +50,7 @@ jobs:
             cp patternscope/output/report.html docs/patterns/classic.html
             cp patternscope/output/guide.html docs/patterns/guide.html
             cp patternscope/output/latest.json docs/patterns/latest.json
+            python patternscope/reportcard.py --validation docs/patterns/validation --out docs/patterns || true
             git add docs/patterns
             git diff --staged --quiet && break
             git commit -q -m "validation: $(date -u +%Y-%m-%d)"
