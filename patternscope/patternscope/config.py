@@ -1,4 +1,5 @@
 """Tunable settings. Edit freely."""
+import os
 
 WATCHLIST = ["SPY", "QQQ", "NVDA", "TSLA", "MU", "GOOGL", "NBIS", "DELL", "BE", "CLSK", "TSLW"]
 # Crypto trades 24/7 on Yahoo (…-USD). Year = 365 daily bars, week = 7.
@@ -42,3 +43,8 @@ YF = {
 COST_BPS = {"1h": 5, "1d": 3, "1wk": 3}
 # Out-of-sample split: grade on signals before this date, test on signals after it.
 OOS_SPLIT = {"1h": "2025-05-01", "1d": "2019-01-01", "1wk": "2016-01-01"}
+
+# ---- report card
+# Pay-what-you-want checkout link for the Pattern Report Card (Stripe Payment Link, Ko-fi, Gumroad…).
+# Empty = the button is hidden. Set the PATTERNSCOPE_PAY_URL repository variable; never put keys here.
+PAY_URL = os.environ.get("PATTERNSCOPE_PAY_URL", "").strip()

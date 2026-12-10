@@ -121,7 +121,7 @@ select{background:#0e1013;color:#fff;border:1px solid #30353c;border-radius:7px;
 
 <header class="glare">
  <div><h1>PatternScope</h1><div class="meta" id="meta"></div></div>
- <nav><a class="btn" href="guide.html">Pattern guide</a><a class="btn" href="https://github.com/prcasley/spy-wave-scanner/releases/download/patternscope-latest/PatternScope.xlsx"><i></i>Download Excel</a><a class="btn" href="classic.html">Classic view</a></nav>
+ <nav><a class="btn" href="report-card.html">Report card</a><a class="btn" href="guide.html">Pattern guide</a><a class="btn" href="https://github.com/prcasley/spy-wave-scanner/releases/download/patternscope-latest/PatternScope.xlsx"><i></i>Download Excel</a><a class="btn" href="classic.html">Classic view</a></nav>
 </header>
 
 <section class="annun" id="annun" aria-label="Status lights"></section>

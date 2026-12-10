@@ -34,6 +34,7 @@ spy-wave-scanner/
 │   ├── index.html                     # Latest generated dashboard
 │   ├── latest.json                    # Machine-readable snapshot of the latest run
 │   └── archive/                       # One HTML per run, YYYY-MM-DD-<slot>.html
+│   └── scorecard/                     # Swing Scorecard ($1 newsletter) sales page (static): index.html, img/*.webp, free sample issue PDF, promo video (mp4)
 │
 ├── src/
 │   ├── __init__.py
@@ -56,6 +57,8 @@ spy-wave-scanner/
 │
 ├── patternscope/                      # Pattern recognition + backtest engine (Yahoo Finance via yfinance — user-approved)
 │   ├── scan.py                        # CLI: scan watchlist, backtest every detection, write report + PatternScope.xlsx
+│   ├── reportcard.py                  # CLI: build docs/patterns/report-card.html + report-card-full.html (pay button via PATTERNSCOPE_PAY_URL)
+│   ├── LAUNCH.md                      # Report Card launch kit: checkout setup + ready-to-post copy
 │   ├── validate.py                    # CLI: research validation on the S&P 500 (survivorship, out-of-sample, costs, BH significance)
 │   ├── universe_sp500.csv             # Fixed S&P 500 constituent list (source: datasets/s-and-p-500-companies); watchlist + CRYPTO in config.py
 │   ├── README.md / requirements.txt
@@ -64,6 +67,8 @@ spy-wave-scanner/
 │                                      # validation.py (verdicts), excel.py (one workbook with every table),
 │                                      # cockpit.py (Glass Cockpit front page -> docs/patterns/index.html; report.py -> classic.html),
 │                                      # feed.py (latest.json signal feed for other apps), data.py load_ccxt (crypto via CCXT/coinbase)
+│                                      # reportcard.py (Pattern Report Card: free landing page + full print-ready report from verdicts.csv)
+│   ├── newsletter/                    # Swing Scorecard: HANDOFF.md (launch state + next steps — read first), LISTING.md (paste-ready listing + captions), product generators, video/, data/, DESIGN.md
 │   ├── INTEGRATION.md                 # Brief for the agent wiring the local paper-trading simulator to latest.json
 │   ├── pyproject.toml                 # pip-installable: pip install "patternscope[data] @ git+...#subdirectory=patternscope"
 │
