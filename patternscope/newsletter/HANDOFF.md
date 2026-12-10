@@ -13,20 +13,20 @@ Three readers: the owner, the agent on the owner's computer, and any later cloud
 | Trading Journal (13 printable pages) | built by `build_journal.py`, not in the repo | Same |
 | Promo video (57 s, 1080×1920, silent, captions on screen) | `docs/scorecard/swing-scorecard-promo.mp4`, built by `video/record.js` | Built. Follows problem → proof → product. Shows "$5 a month": change `RENEWAL` in `video/promo.html` and re-render if the price changes. Not yet posted anywhere. |
 | Live record | `data/ledger.csv` | 2,121 closed signals scored, 12 Oct to 8 Dec 2026 |
-| Name | "Swing Scorecard" | **Sample.** Chosen from naming research after the owner rejected "UMBRA". Owner has not confirmed it. Trademark, domain and handles NOT checked. |
+| Name | "Swing Scorecard" | **Confirmed by the owner 10 Dec.** Trademark, domain and handles NOT checked. |
+| Renewal price | $5 a month | **Confirmed by the owner 10 Dec.** |
 | Tests | `pytest tests/ --ignore=tests/test_api.py` | 89 pass (`test_api.py` fails to import for an unrelated, older reason) |
-| Branch / PR | `claude/sharp-fermi-f0fzat`, PR #5 into `main` | Pushed. **Not merged**, so nothing is live yet. |
+| Branch / PR | `claude/sharp-fermi-f0fzat`, PR #5 into `main` | **Merged 10 Dec** (merge commit `c5e561a`). The Pages deployment for it reported success. The cloud session could not open the live URL (blocked network), so nobody has looked at the live page yet. |
 
 Live URL after merge: `https://prcasley.github.io/spy-wave-scanner/scorecard/`
 
 ## 2. What the owner has to do (the minimum)
 
-1. **Say yes or no to the name "Swing Scorecard".** (Other options: Graded Setups, The Loss Column.)
-2. **Pick the renewal price.** The page says $5/month as a placeholder. Market norm is $17–$97.
+1. ~~Name~~ and 2. ~~renewal price~~: done (Swing Scorecard, $5 a month).
 3. **Create one seller account and connect a payout method.** Gumroad is the simplest:
    it does $1 first month, then recurring, and delivers the files. Only the owner can do
    this: it needs their identity and bank details.
-4. **Merge PR #5** (or tell the agent to).
+4. ~~Merge PR #5~~: done. The checkout-link change will need one more small merge.
 5. **Approve the Reddit post text** before it goes up under their account.
 
 ## 3. What the agent on the owner's computer can do that the cloud session could not
