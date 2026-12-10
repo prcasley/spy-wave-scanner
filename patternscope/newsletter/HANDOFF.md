@@ -36,7 +36,7 @@ The cloud session had no browser logged in as the owner and no outside accounts.
 - **Set up the product on the seller platform** in the owner's logged-in Chrome: create
   the membership ($1 first month, then the renewal price), upload the two paid PDFs
   (rebuild them with `README.md`, or use the copies the owner got in chat), write the
-  listing from the sales-page text. Stop before any identity, tax or bank field: the
+  listing from `LISTING.md`. Stop before any identity, tax or bank field: the
   owner fills those.
 - **Wire the checkout link**: set `SUBSCRIBE_URL` and `RENEWAL_PRICE` at the bottom of
   `docs/scorecard/index.html`, commit, push to `claude/sharp-fermi-f0fzat`.

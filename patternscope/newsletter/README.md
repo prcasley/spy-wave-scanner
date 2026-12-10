@@ -35,6 +35,7 @@ paid PDFs must never be committed. Only the free sample issue lives in `docs/sco
 | `data/charts.json` | Candles for the charts, taken from the cockpit page on 9 Dec 2026 |
 | `data/signals_all.json` | Signals collected from the git history of `docs/patterns/latest.json` |
 | `DESIGN.md` | Visual rules for every page and the site |
+| `LISTING.md` | Paste-ready product listing, video captions and a group-chat message |
 
 `score.py` has not been re-run from this folder; everything else has.
 The weekly issue number ("001") and `data/charts.json` are fixed: issue 002 needs fresh
