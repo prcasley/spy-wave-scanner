@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en" style="color-scheme:dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UMBRA Weekly — a $1 trading briefing that grades its own signals</title>
+<meta name="description" content="A weekly briefing for chart-pattern traders: a trend switch, every signal with its backtest verdict, and last week's results graded in public. $1 for the first month.">
+<meta property="og:title" content="UMBRA Weekly — a trading briefing that grades its own signals">
+<meta property="og:description" content="Trend switch, signal board, real charts and a public scorecard, every Sunday. $1 for the first month.">
+<meta property="og:image" content="img/issue-brief.webp">
+<meta name="theme-color" content="#0b0e11">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Tokens: see patternscope/umbra/DESIGN.md */
+:root{--canvas:#0b0e11;--panel:#12161c;--hair:#2b3139;--ink:#eaecef;--strong:#fff;--muted:#848e9c;--amber:#f0b90b;--up:#0ecb81;--down:#f6465d;--brand:#7132f5;
+--sans:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;--wrap:1160px;--pad:clamp(20px,4vw,40px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--canvas);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;touch-action:manipulation;-webkit-tap-highlight-color:rgba(240,185,11,.2);overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--amber);color:#0b0e11;padding:10px 14px;font-weight:600;z-index:20}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.lab{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.am{color:var(--amber)}.up{color:var(--up)}.dn{color:var(--down)}
+h1,h2,h3{color:var(--strong);font-weight:600;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.6vw,68px);line-height:1.02;letter-spacing:-.03em}
+h2{font-size:clamp(28px,3.4vw,42px);line-height:1.1;letter-spacing:-.02em}
+h3{font-size:19px;line-height:1.3}
+p{margin:0}
+section{padding:clamp(56px,8vw,104px) 0;border-top:1px solid var(--hair);scroll-margin-top:60px}
+
+/* nav */
+header{position:sticky;top:0;z-index:10;background:rgba(11,14,17,.94);border-bottom:1px solid var(--hair)}
+header .wrap{display:flex;align-items:center;gap:22px;height:56px}
+.brand{display:flex;align-items:center;gap:10px;font:600 13px var(--mono);letter-spacing:.08em;color:var(--strong);text-decoration:none;min-height:44px}
+.brand i{width:12px;height:12px;background:var(--brand)}
+nav{display:flex;gap:22px;margin-left:auto}
+nav a{font:500 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-decoration:none;min-height:44px;display:flex;align-items:center;transition:color .15s}
+nav a:hover{color:var(--strong)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;font:600 16px var(--sans);text-decoration:none;border:1px solid var(--amber);background:var(--amber);color:#0b0e11;border-radius:2px;cursor:pointer;transition:transform .12s,background-color .12s}
+.btn:hover{background:#ffd033;transform:translateY(-1px)}.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--strong);border-color:var(--hair)}.btn.ghost:hover{border-color:var(--ink);background:transparent}
+.btn[aria-disabled=true]{background:var(--panel);border-color:var(--hair);color:var(--muted);pointer-events:none}
+.btn.sm{min-height:44px;padding:0 16px;font-size:14px}
+
+/* hero */
+.hero{border-top:0;padding-top:clamp(40px,6vw,76px)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(28px,4vw,56px);align-items:center}
+.hero p.lede{font-size:clamp(18px,1.6vw,21px);max-width:34em;margin-top:20px;color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.fine{font-size:14px;color:var(--muted);margin-top:14px}
+.shot{border:1px solid var(--hair);background:var(--panel)}
+a.shot{display:block;transition:transform .15s,border-color .15s}a.shot:hover{transform:translateY(-2px);border-color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--strong);border-bottom:1px solid var(--hair);margin-top:clamp(36px,5vw,60px)}
+.facts div{padding:16px 16px 16px 0}.facts div+div{border-left:1px solid var(--hair);padding-left:16px}
+.facts b{display:block;font:500 clamp(24px,2.6vw,34px)/1.1 var(--mono);letter-spacing:-.02em;color:var(--strong);font-variant-numeric:tabular-nums}
+.facts span{font-size:14px;color:var(--muted)}
+
+/* issue */
+.head{display:grid;gap:12px;max-width:46em;margin-bottom:clamp(28px,4vw,48px)}
+.head p{color:var(--ink)}
+.pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,36px)}
+.pg h3{display:flex;gap:10px;align-items:baseline;padding-bottom:8px;border-bottom:1px solid var(--strong);margin-bottom:12px}
+.pg h3 span{font:600 12px var(--mono);letter-spacing:.08em;color:var(--amber)}
+.pg p{font-size:16px;margin-bottom:14px;color:var(--ink)}
+
+/* bonuses */
+.bonus{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.bonus+.bonus{margin-top:clamp(40px,6vw,72px);padding-top:clamp(40px,6vw,72px);border-top:1px solid var(--hair)}
+.bonus.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.bonus ul,.list{list-style:none;margin:18px 0 0;padding:0;counter-reset:n}
+.bonus li,.list li{counter-increment:n;display:grid;grid-template-columns:34px 1fr;padding:11px 0;border-top:1px solid var(--hair);font-size:16px}
+.bonus li::before,.list li::before{content:counter(n,decimal-leading-zero);font:500 12px var(--mono);color:var(--amber);padding-top:4px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+/* record */
+table{border-collapse:collapse;width:100%}
+th{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 12px;background:var(--panel);border-bottom:1px solid var(--hair)}
+td{padding:12px;border-bottom:1px solid var(--hair);font-size:16px}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+
+/* price */
+.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.tier{border:1px solid var(--strong);padding:clamp(22px,3vw,36px)}
+.tier .big{font:500 clamp(56px,7vw,88px)/1 var(--mono);letter-spacing:-.04em;color:var(--strong)}
+.tier .then{font-size:17px;margin-top:10px}
+.tier .btn{width:100%;margin-top:22px}
+details{border-top:1px solid var(--hair)}details:last-child{border-bottom:1px solid var(--hair)}
+summary{cursor:pointer;padding:16px 0;font-weight:500;color:var(--strong);min-height:44px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font-family:var(--mono);color:var(--amber)}details[open] summary::after{content:"−"}
+summary::-webkit-details-marker{display:none}
+details p{padding:0 0 18px;max-width:40em;font-size:16px}
+
+footer{border-top:1px solid var(--hair);padding:32px 0 48px;font-size:14px;color:var(--muted)}
+footer p+p{margin-top:10px}
+
+@media (max-width:860px){
+ nav a:not(.btn){display:none}
+ .hero .grid,.bonus,.bonus.flip,.split,.price{grid-template-columns:minmax(0,1fr)}
+ .bonus.flip .media{order:2}
+ .pages{grid-template-columns:minmax(0,1fr)}
+ .facts{grid-template-columns:1fr 1fr}.facts div:nth-child(3){border-left:0;padding-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--hair)}
+ .cta .btn{width:100%}
+ body{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,a.shot,nav a{transition:none}.btn:hover,a.shot:hover{transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap">
+ <a class="brand" href="#top" aria-label="UMBRA Weekly, top of page"><i aria-hidden="true"></i>UMBRA WEEKLY</a>
+ <nav aria-label="Sections"><a href="#issue">The issue</a><a href="#included">Included</a><a href="#record">Record</a><a href="#price">Price</a>
+ <a class="btn sm" data-subscribe href="#price">Start for $1</a></nav>
+</div></header>
+
+<main id="main">
+<section class="hero" id="top"><div class="wrap">
+ <div class="grid">
+  <div>
+   <div class="lab am">Weekly briefing for chart-pattern traders</div>
+   <h1 style="margin-top:14px">The trading newsletter that grades its own signals</h1>
+   <p class="lede">Every Sunday: a trend switch, every signal our scanner published with its backtest verdict, and last week’s results scored in public. Wins and losses.</p>
+   <div class="cta"><a class="btn" data-subscribe href="#price">Start for $1</a><a class="btn ghost" href="UMBRA-Weekly-001.pdf">Read issue 001 free</a></div>
+   <p class="fine">$1 for the first month, then <span data-renewal>$5</span> a month. Cancel any time.</p>
+  </div>
+  <a class="shot" href="UMBRA-Weekly-001.pdf" aria-label="Open issue 001 as a PDF"><img src="img/issue-brief.webp" width="1600" height="1236" alt="Page one of issue 001: trend is down, long setups are switched off, with both index charts against their 50-day average" fetchpriority="high"></a>
+ </div>
+ <div class="facts">
+  <div><b>76</b><span>signals in this week’s issue</span></div>
+  <div><b>4.29M</b><span>backtested trades behind the verdicts</span></div>
+  <div><b>2,121</b><span>live signals scored so far</span></div>
+  <div><b>62 + 13</b><span>pages of playbook and journal included</span></div>
+ </div>
+</div></section>
+
+<section id="issue"><div class="wrap">
+ <div class="head"><div class="lab">The issue</div><h2>Four pages, every Sunday</h2><p>Built from the same scanner run each week, so the format never changes and you can read it in five minutes.</p></div>
+ <div class="pages">
+  <div class="pg"><h3><span>01</span>Trend switch</h3><p>Both indexes against their 50-day average. One line tells you whether long setups are on or off this week.</p><img class="shot" src="img/issue-brief.webp" width="1600" height="1236" alt="Issue page one: the brief, with index charts and the longs on or off stamp" loading="lazy"></div>
+  <div class="pg"><h3><span>02</span>Signal board</h3><p>Every published signal with stop, target and the backtest verdict for its pattern. Most say “No edge”. That is the point.</p><img class="shot" src="img/issue-board.webp" width="1600" height="1236" alt="Issue page two: a table of 24 signals with ticker, pattern, stop, target and verdict" loading="lazy"></div>
+  <div class="pg"><h3><span>03</span>Charts</h3><p>Four signals from the top of the board on real candles, with entry, stop and target drawn in.</p><img class="shot" src="img/issue-charts.webp" width="1600" height="1236" alt="Issue page three: four candlestick charts with entry, stop and target levels" loading="lazy"></div>
+  <div class="pg"><h3><span>04</span>Scorecard</h3><p>Last week’s signals graded against what prices did next, and the running total since launch.</p><img class="shot" src="img/issue-scorecard.webp" width="1600" height="1236" alt="Issue page four: last week's results by side and verdict, and a running total chart" loading="lazy"></div>
+ </div>
+</div></section>
+
+<section id="included"><div class="wrap">
+ <div class="head"><div class="lab">Included with your subscription</div><h2>Two reference books on day one</h2></div>
+ <div class="bonus">
+  <div class="media"><img class="shot" src="img/playbook-page.webp" width="1600" height="1236" alt="A playbook page: pattern schematic, a real chart example, the backtest grid and a per-ticker breakdown" loading="lazy"></div>
+  <div><div class="lab am">Book one · 62 pages</div><h3 style="font-size:28px;margin-top:8px">Pattern Terminal</h3>
+   <p style="margin-top:12px">112 chart patterns traded by rule on 503 S&amp;P&nbsp;500 stocks. One page each.</p>
+   <ul><li>A schematic and the trade rule</li><li>The most recent real occurrence, charted, with its outcome</li><li>The backtest on hourly, daily and weekly bars, after costs</li><li>Which tickers it worked on and which it did not</li></ul></div>
+ </div>
+ <div class="bonus flip">
+  <div><div class="lab am">Book two · 13 pages, printable</div><h3 style="font-size:28px;margin-top:8px">Trading Journal</h3>
+   <p style="margin-top:12px">Plan the trade, log it in R, review the week. Print the pages you use.</p>
+   <ul><li>Daily plan with the trend check</li><li>Trade tickets and a 24-line log</li><li>Weekly and monthly reviews</li><li>Position-size tables and the backtest reference</li></ul></div>
+  <div class="media duo"><img class="shot" src="img/journal-tickets.webp" width="1100" height="1424" alt="Journal page with four blank trade tickets" loading="lazy"><img class="shot" src="img/journal-reference.webp" width="1100" height="1424" alt="Journal reference page listing confirmed setups with their backtest figures" loading="lazy"></div>
+ </div>
+</div></section>
+
+<section id="record"><div class="wrap">
+ <div class="split">
+  <div><div class="lab">The record</div><h2 style="margin-top:12px">We publish the losses too</h2>
+   <p style="margin-top:18px">Every signal is timestamped in public before its outcome is known, then scored. In the first eight weeks the market fell, and the long setups our backtest rated highest lost money.</p>
+   <p style="margin-top:14px">That is why page one of every issue is a trend switch, and why you will see the scorecard whether it flatters us or not.</p>
+   <ol class="list"><li>67% of pattern and timeframe combinations show no edge after costs.</li><li>Not one of 157 short setups was confirmed over the long history.</li><li>Slow charts hold up better: 46 weekly setups confirmed, 1 hourly.</li></ol></div>
+  <div><div class="tw"><table>
+   <caption class="lab" style="text-align:left;padding-bottom:10px">Live signals, 12 Oct to 8 Dec 2026</caption>
+   <tr><th scope="col">Group</th><th scope="col" class="n">Closed</th><th scope="col" class="n">Hit target</th><th scope="col" class="n">Avg / trade</th></tr>
+   <tr><td>Confirmed setups</td><td class="n">201</td><td class="n">11%</td><td class="n dn">−0.77R</td></tr>
+   <tr><td>No-edge setups</td><td class="n">1,805</td><td class="n">39%</td><td class="n up">+0.07R</td></tr>
+   <tr><td>Stocks, long</td><td class="n">697</td><td class="n">28%</td><td class="n dn">−0.27R</td></tr>
+   <tr><td>Stocks, short</td><td class="n">727</td><td class="n">50%</td><td class="n up">+0.34R</td></tr>
+  </table></div>
+  <p class="fine">R is the amount risked on a trade: −0.77R is a $77 loss per $100 risked. Single results are capped at +3R. Eight weeks on 16 related tickers is a small sample.</p></div>
+ </div>
+</div></section>
+
+<section id="price"><div class="wrap">
+ <div class="price">
+  <div class="tier"><div class="lab am">UMBRA Weekly</div><div class="big" style="margin-top:10px">$1</div>
+   <p class="then">for the first month, then <b data-renewal style="color:#fff">$5</b> a month. Cancel any time.</p>
+   <ul class="list" style="margin-top:20px"><li>The four-page issue every Sunday</li><li>Pattern Terminal, 62 pages</li><li>Trading Journal, 13 printable pages</li></ul>
+   <a class="btn" data-subscribe data-primary href="#price" aria-disabled="true">Subscriptions open soon</a>
+   <p class="fine">Checkout and delivery are handled by our payment partner.</p></div>
+  <div><h2 style="font-size:28px;margin-bottom:18px">Questions</h2>
+   <details><summary>Is this financial advice?</summary><p>No. It is educational research sent to every subscriber alike. It does not know your situation and is not a recommendation to buy or sell anything.</p></details>
+   <details><summary>Do the signals make money?</summary><p>Some weeks. The scorecard above shows the first eight weeks, where the top-rated long setups lost. Backtests are hypothetical and do not predict results.</p></details>
+   <details><summary>What do I get for the first dollar?</summary><p>The current issue, both books, and every issue published during your first month.</p></details>
+   <details><summary>Can I see an issue before paying?</summary><p>Yes. <a href="UMBRA-Weekly-001.pdf">Issue 001 is free to read</a>.</p></details>
+   <details><summary>Where does the data come from?</summary><p>An open-source scanner that tests 112 patterns on 503 S&amp;P&nbsp;500 stocks each week. The <a href="https://github.com/prcasley/spy-wave-scanner/tree/main/patternscope">code is public</a>.</p></details></div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <p>UMBRA Weekly is educational research, not investment advice, and is not tailored to any reader. Backtests are hypothetical, are prepared with the benefit of hindsight and do not predict future returns. Trading involves risk of loss.</p>
+ <p class="mono">UMBRA Research · data to 9 Dec 2026</p>
+</div></footer>
+
+<script>
+// One place to switch checkout on. Paste the third-party checkout link and the renewal price.
+const SUBSCRIBE_URL = "";
+const RENEWAL_PRICE = "$5";
+document.querySelectorAll('[data-renewal]').forEach(e => e.textContent = RENEWAL_PRICE);
+if (/^https:\/\//.test(SUBSCRIBE_URL)) document.querySelectorAll('[data-subscribe]').forEach(a => {
+  a.href = SUBSCRIBE_URL; a.rel = 'noopener'; a.removeAttribute('aria-disabled');
+  if (a.hasAttribute('data-primary')) a.textContent = 'Start for $1';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" style="color-scheme:dark"><head><meta charset="utf-8"><title>UMBRA Pattern Terminal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--canvas:#0b0e11;--panel:#12161c;--hair:#2b3139;--ink:#eaecef;--strong:#fff;--muted:#848e9c;--amber:#f0b90b;--up:#0ecb81;--down:#f6465d;--brand:#7132f5;
+--sans:'IBM Plex Sans',Inter,system-ui,sans-serif;--mono:'IBM Plex Mono','DejaVu Sans Mono',monospace}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@page{size:11in 8.5in;margin:0}
+html,body{margin:0;background:var(--canvas);color:var(--ink);font:400 11.5px/1.5 var(--sans)}
+.page{width:1056px;height:816px;position:relative;overflow:hidden;page-break-after:always;background:var(--canvas);display:flex;flex-direction:column}
+.hd{height:28px;flex:none;display:flex;align-items:center;gap:14px;padding:0 36px;border-bottom:1px solid var(--hair);font:500 8.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hd .mk{width:10px;height:10px;background:var(--brand)}.hd b{color:var(--strong);font-weight:600}.hd .code{color:var(--amber)}.sp{flex:1}
+.ft{height:22px;flex:none;display:flex;align-items:center;gap:14px;padding:0 36px;border-top:1px solid var(--hair);font:400 8px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ft b{color:var(--ink);font-weight:500}
+.bd{flex:1;min-height:0;padding:18px 36px 14px;display:flex;flex-direction:column;gap:12px}
+h1{font:600 30px/1.15 var(--sans);letter-spacing:-.5px;color:var(--strong);margin:0;text-wrap:balance}h2{font:600 15px/1.3 var(--sans);color:var(--strong);margin:0}
+.lab{font:500 8.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mono,td.n,th.n{font-family:var(--mono);font-variant-numeric:tabular-nums}.up{color:var(--up)}.dn{color:var(--down)}.mu{color:var(--muted)}.am{color:var(--amber)}
+p{margin:0}.lede{font-size:13px;color:var(--ink);max-width:760px}
+table{border-collapse:collapse;width:100%}th{font:500 8.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:5px 8px;background:var(--panel);border-bottom:1px solid var(--hair);white-space:nowrap}
+td{padding:0 8px;height:22px;border-bottom:1px solid var(--hair);font-size:11px;white-space:nowrap}td.n,th.n{text-align:right}td.n{font-size:10.5px}
+th.g,td.g{border-left:1px solid var(--hair)}.bt th,.bt td{padding-left:6px;padding-right:6px}.bt td:first-child{white-space:normal;line-height:1.2;width:190px}
+.tag{display:inline-block;font:500 8.5px var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:1px 5px;border:1px solid var(--c);color:var(--c);border-radius:2px}
+.stamp{font:600 9.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;background:var(--c);color:var(--canvas)}
+.ex{display:flex;flex-direction:column;min-height:0;min-width:0}.ex .t{display:flex;gap:8px;align-items:baseline;padding-bottom:5px;border-bottom:1px solid var(--strong);margin-bottom:6px}
+.ex .t b{font:600 8.5px var(--mono);letter-spacing:.08em;color:var(--amber);white-space:nowrap}.ex .t span{font:500 11.5px var(--sans);color:var(--strong)}
+.ex .src{font:400 8px var(--mono);color:var(--muted);margin-top:5px;letter-spacing:.02em}
+.plot{flex:1;min-height:0;background:var(--panel);position:relative}.plot svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cols{display:grid;gap:12px;min-height:0}
+.kv{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--strong);border-bottom:1px solid var(--hair)}
+.kv div{padding:10px 12px 10px 0;border-left:1px solid var(--hair);padding-left:12px}.kv div:first-child{border-left:0;padding-left:0}
+.kv b{display:block;font:500 28px/1.1 var(--mono);color:var(--strong);letter-spacing:-1px}.kv span{font-size:10.5px;color:var(--muted)}
+.find{counter-reset:f;display:grid;gap:8px}.find div{display:grid;grid-template-columns:22px 1fr;font-size:11.5px}.find div::before{counter-increment:f;content:counter(f,decimal-leading-zero);font:500 10px var(--mono);color:var(--amber);padding-top:1px}
+.find b{color:var(--strong);font-weight:600}
+.hb{display:grid;grid-template-columns:44px 1fr 50px 34px;align-items:center;gap:6px;height:17px;font:400 10px var(--mono)}.hb i{display:block;height:9px}
+.toc{columns:3;column-gap:24px;height:340px;column-fill:auto}.cols>*{min-width:0}.toc div{display:flex;gap:6px;align-items:baseline;break-inside:avoid;height:17.5px;font-size:10.5px;border-bottom:1px solid var(--hair)}
+.toc .d{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.toc .p{font:400 10px var(--mono);color:var(--muted)}.toc i{width:6px;height:6px;flex:none;background:var(--c)}
+</style></head><body><div id="root"></div>
+<script>
+const D=/*__DATA__*/null;
+/*__DRAW__*/
+const C={up:'#0ecb81',dn:'#f6465d',am:'#f0b90b',ink:'#eaecef',mu:'#848e9c',hair:'#2b3139',strong:'#fff',panel:'#12161c'};
+const VC={'Confirmed':C.up,'Promising':C.ink,'Watchlist only':C.am,'Faded out-of-sample':C.am,'Costs kill it':C.am,'No edge':C.dn,'Too few trades':C.mu};
+const TFL={'1h':'Hourly','1d':'Daily','1wk':'Weekly'};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/(\w)'(\w)/g,'$1’$2').replace(/'([^']+)'/g,'‘$1’');
+const sg=(x,d=2)=>(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(d);
+const R=x=>x==null?'<span class=mu>–</span>':`<span class="${x>0?'up':x<0?'dn':''}">${sg(x)}R</span>`;
+const N=x=>x==null?'–':x.toLocaleString('en-US');
+const SH={'Faded out-of-sample':'Faded','Watchlist only':'Watchlist','Costs kill it':'Costs','Too few trades':'Too few'};const tag=(v,short)=>`<span class=tag style="--c:${VC[v]}">${short&&SH[v]||v}</span>`;
+const FRONT=6,total=FRONT+D.cards.length+1;let pg=0,exn=0;
+function page(code,title,body){pg++;return `<section class=page><div class=hd><span class=mk></span><b>UMBRA</b><span>Pattern Terminal</span><span class=code>${code}</span><span>${esc(title)}</span><span class=sp></span><span>Data to ${D.validated}</span><b>${String(pg).padStart(2,'0')} / ${total}</b></div><div class=bd>${body}</div><div class=ft><b>01</b>Summary <b>02</b>Leaders <b>03</b>Live record <b>04</b>No edge <b>05</b>Patterns <b>06</b>Method<span class=sp></span>Hypothetical backtests. Not investment advice.</div></section>`}
+let exPg=0;function ex(title,inner,src,style=''){if(exPg!==pg){exPg=pg;exn=0}exn++;return `<div class=ex style="${style}"><div class=t><b>EXHIBIT ${pg+1}.${exn}</b><span>${title}</span></div>${inner}${src?`<div class=src>${src}</div>`:''}</div>`}
+const plot=(kind,i)=>`<div class=plot data-k="${kind}" data-i="${i}"></div>`;
+function rank(rows){return `<table><tr><th class=n>#</th><th>Pattern</th><th>Bars</th><th>Side</th><th class=n>Trades</th><th class=n>Hit target</th><th class=n>Avg / trade</th><th class=n>Recent data</th><th style="width:230px">Avg / trade, scaled</th></tr>${rows.map((r,i)=>{const m=Math.max(...rows.map(x=>Math.abs(x.R)));return `<tr><td class="n mu">${String(i+1).padStart(2,'0')}</td><td style="color:#fff;font-weight:500">${esc(r.p)}</td><td>${TFL[r.tf]}</td><td>${r.d[0]+r.d.slice(1).toLowerCase()}</td><td class=n>${N(r.n)}</td><td class=n>${r.win}%</td><td class=n>${R(r.R)}</td><td class=n>${R(r.oos)}</td><td><i style="display:block;height:8px;width:${100*Math.abs(r.R)/m}%;background:${r.R>0?C.up:C.dn}"></i></td></tr>`}).join('')}</table>`}
+let OUT='';
+// ---- 1 cover
+pg++;OUT+=`<section class=page><div class=bd style="padding:44px 56px 0;gap:0"><div style="display:flex;align-items:center;gap:10px"><span style="width:14px;height:14px;background:var(--brand)"></span><span class=lab style="color:#fff;font-size:10px">UMBRA Research</span><span class=sp></span><span class=lab>${D.built.slice(0,4)} edition · data to ${D.validated}</span></div>
+<div style="margin-top:64px"><div class=lab style="color:var(--amber)">Backtested chart pattern playbook</div><h1 style="font:600 84px/0.98 var(--sans);letter-spacing:-2.5px;color:#fff;margin-top:10px">Pattern<br>Terminal</h1>
+<p style="font-size:17px;line-height:1.45;max-width:560px;margin-top:22px;color:var(--ink)">${D.patterns} chart patterns traded by rule on ${D.tickers} S&amp;P&nbsp;500 stocks. Each one graded on ${(D.trades/1e6).toFixed(2)} million trades, with costs, and checked against live results.</p></div>
+<div class=kv style="margin-top:34px;grid-template-columns:repeat(4,1fr)">${[[D.confirmed,'setups confirmed'],[D.failed_pct+'%','of results show no edge'],['0 / '+D.short_tested,'short setups confirmed'],[N(D.live.total.n),'live signals scored']].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div>
+<div class=plot data-k=cover style="margin:18px -56px 0;background:transparent"></div></div><div class=ft style="padding:0 56px"><span>S&amp;P 500 ETF, daily bars</span><span class=sp></span>Educational research. Hypothetical backtests do not predict future results. Not investment advice.</div></section>`;
+// ---- 2 contents
+const judged=c=>c.rows.some(r=>Object.values(r.tf).some(x=>x&&x.v!=='Too few trades'));const tierC=c=>!judged(c)?C.mu:c.tier<=2?C.up:c.tier===3?C.ink:C.dn;
+OUT+=page('CONT','Contents',`<div><div class=lab>Contents</div><h1>What is in this book</h1></div>
+<div class=cols style="grid-template-columns:300px 1fr;flex:1"><div><table>${[['01','Summary of findings',3],['02','Leaderboard: strongest confirmed setups',4],['03','Live record: 8 weeks of published signals',5],['04','No edge: popular patterns that fail',6],['05','Pattern pages',7],['06','Method and limits',total]].map(r=>`<tr><td class="n am" style="width:28px">${r[0]}</td><td style="color:#fff">${r[1]}</td><td class=n>${String(r[2]).padStart(2,'0')}</td></tr>`).join('')}</table>
+<p style="margin-top:16px;color:var(--muted);font-size:10.5px">Each pattern page carries a schematic, the most recent real occurrence with its outcome, the full backtest grid, a per-ticker breakdown and the live record.</p>
+<div style="margin-top:14px;display:grid;gap:5px;font-size:10.5px"><div><i style="display:inline-block;width:6px;height:6px;background:${C.up};margin-right:6px"></i>Confirmed on at least one timeframe</div><div><i style="display:inline-block;width:6px;height:6px;background:${C.ink};margin-right:6px"></i>Promising only</div><div><i style="display:inline-block;width:6px;height:6px;background:${C.dn};margin-right:6px"></i>No version confirmed</div><div><i style="display:inline-block;width:6px;height:6px;background:${C.mu};margin-right:6px"></i>Not enough data to judge</div></div></div>
+<div><div class=lab style="padding-bottom:5px;border-bottom:1px solid #fff;margin-bottom:0">Pattern index, strongest first</div><div class=toc>${D.cards.map((c,i)=>`<div><i style="--c:${tierC(c)}"></i><span class=d>${esc(c.title)}</span><span class=p>${String(FRONT+1+i).padStart(2,'0')}</span></div>`).join('')}</div></div></div>`);
+const mini=(rows)=>`<table><tr><th>Pattern</th><th>Bars</th><th class=n>Trades</th><th class=n>Avg</th><th class=n>Recent</th></tr>${rows.slice(0,11).map(r=>`<tr><td style="color:#fff">${esc(r.p)}</td><td>${TFL[r.tf]}</td><td class=n>${N(r.n)}</td><td class=n>${R(r.R)}</td><td class=n>${R(r.oos)}</td></tr>`).join('')}</table>`;
+// ---- 3 summary
+const ord=['Confirmed','Promising','Watchlist only','Faded out-of-sample','Costs kill it','No edge','Too few trades'],mx=Math.max(...ord.map(k=>D.counts[k]||0));
+OUT+=page('SUMM','Summary of findings',`<div><div class=lab>01 · Summary</div><h1>Two thirds of chart patterns show no edge. Every survivor is a long.</h1></div>
+<div class=kv>${[[D.patterns,'patterns tested'],[D.tickers,'S&P 500 stocks'],[(D.trades/1e6).toFixed(2)+'M','backtested trades'],[D.combos,'pattern × timeframe results'],[D.confirmed,'confirmed after all tests']].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div>
+<div class=cols style="grid-template-columns:1fr 1fr 1fr">
+${ex('Verdicts across all '+D.combos+' results',`<div style="display:grid;gap:0">${ord.map(k=>`<div class=hb style="grid-template-columns:120px 1fr 34px;height:24px;border-bottom:1px solid var(--hair)"><span style="font-family:var(--sans);font-size:11px">${k}</span><i style="width:${100*(D.counts[k]||0)/mx}%;background:${VC[k]}"></i><span style="text-align:right">${D.counts[k]||0}</span></div>`).join('')}</div>`,'Source: UMBRA backtest, S&amp;P 500 universe.')}
+${ex('Confirmed setups by chart timeframe',`<div style="display:grid;gap:0">${D.ladder.map(l=>`<div class=hb style="grid-template-columns:120px 1fr 54px;height:24px;border-bottom:1px solid var(--hair)"><span style="font-family:var(--sans);font-size:11px">${TFL[l.tf]}</span><i style="width:${100*l.conf/l.n}%;background:${C.up}"></i><span style="text-align:right">${l.conf} / ${l.n}</span></div>`).join('')}<div class=hb style="grid-template-columns:120px 1fr 54px;height:24px;border-bottom:1px solid var(--hair)"><span style="font-family:var(--sans);font-size:11px">Short setups, all</span><i style="width:0"></i><span style="text-align:right" class=dn>0 / ${D.short_tested}</span></div></div>`,'Source: UMBRA backtest. Bar length is the share confirmed.')}
+<div class=ex><div class=t><b>FINDINGS</b><span>What the data says</span></div><div class=find>
+<div><span><b>${D.failed_pct}% of results show no usable edge</b> once costs are charged and recent data is checked.</span></div>
+<div><span><b>Slow charts work better.</b> Weekly bars confirm ${D.ladder[2].conf} setups; hourly bars confirm ${D.ladder[0].conf}.</span></div>
+<div><span><b>No short setup survives.</b> Shooting stars, bearish engulfings, death crosses and head &amp; shoulders all lose after costs.</span></div>
+<div><span><b>The edge leans on the market.</b> In the last 8 weeks the index fell and the confirmed longs lost. See page 05 before trading any of them.</span></div></div></div></div>
+<div class=cols style="grid-template-columns:1fr 1fr;flex:1;align-content:start">${ex('Strongest confirmed setups',mini(D.top),'Full ranking on page 04.')}${ex('Largest samples with no edge',mini(D.grave),'Full list on page 06.')}</div>
+<p class=mu style="font-size:10px"><span class=mono style="color:#fff">+0.42R</span> is the average result per trade after costs, in units of the amount risked: risk $100 and +0.42R is $42. Hit target is how often the target was reached before the stop. Recent data is the same average on the held-back period.</p>`);
+// ---- 4 leaders
+OUT+=page('LEAD','Leaderboard',`<div><div class=lab>02 · Leaderboard</div><h1>The ${D.top.length} strongest confirmed setups</h1></div>${ex('Confirmed setups ranked by average result per trade after costs',rank(D.top),'Source: UMBRA backtest, '+D.tickers+' S&amp;P 500 stocks. Recent data is the out-of-sample period.')}`);
+// ---- 5 live
+const L=D.live,bv=L.by_verdict,lrow=(k,x,c)=>x?`<tr><td>${c?`<i style="display:inline-block;width:6px;height:6px;background:${c};margin-right:6px"></i>`:''}<span style="color:#fff">${k}</span></td><td class=n>${N(x.n)}</td><td class=n>${x.win}%</td><td class=n>${R(x.R)}</td><td class=n><span class="${x.tot>0?'up':'dn'}">${sg(x.tot,0)}R</span></td></tr>`:'';
+OUT+=page('LIVE','Live record',`<div><div class=lab>03 · Live record · ${L.period[0]} to ${L.period[1]}</div><h1>We scored every published signal. The confirmed longs lost.</h1></div>
+<div class=cols style="grid-template-columns:1.25fr 1fr;flex:1">
+<div class=cols style="grid-template-rows:1fr 1fr">${ex('Running total of results, in R, by backtest verdict',plot('curve',0),'Source: '+N(L.total.n)+' closed signals, each timestamped in public before its outcome.')}${ex('S&amp;P 500 ETF daily close over the same weeks',plot('spy',0),'Source: published daily bars.')}</div>
+<div style="display:flex;flex-direction:column;gap:12px">${ex('Closed signals by backtest verdict',`<table><tr><th>Verdict</th><th class=n>Closed</th><th class=n>Hit</th><th class=n>Avg</th><th class=n>Total</th></tr>${['Confirmed','Promising','Watchlist only','Costs kill it','Faded out-of-sample','No edge'].map(k=>lrow(k,bv[k],VC[k])).join('')}</table>`)}
+${ex('Closed signals by market and side',`<table><tr><th>Group</th><th class=n>Closed</th><th class=n>Hit</th><th class=n>Avg</th><th class=n>Total</th></tr>${Object.entries(L.by_side).map(([k,x])=>lrow(k[0].toUpperCase()+k.slice(1),x)).join('')}</table>`)}
+<div style="border-top:1px solid var(--amber);padding-top:8px"><div class=lab style="color:var(--amber)">What to do with this</div><p style="margin-top:4px">Every confirmed setup is a long, and its long-run edge leans on a rising market. When the index fell, the longs stopped out together and the shorts that fail over decades paid. Check the trend first: take long setups when the index is above its 50-day average, and stand aside or cut size when it is below.</p>
+<p class=mu style="font-size:10px;margin-top:6px">Eight weeks on 16 related tickers is a small sample. It does not overturn the long-run backtest and does not predict the next eight weeks. Single results are capped at +3R.</p></div></div></div>`);
+// ---- 6 graveyard
+OUT+=page('NONE','No edge',`<div><div class=lab>04 · No edge</div><h1>${D.grave.length} popular patterns that did not pay</h1></div>${ex('Largest samples with no edge after costs',rank(D.grave),'Source: UMBRA backtest. These have the most trades in the study, so the least room for luck.')}`);
+// ---- cards
+function grid(c){const h=['1h','1d','1wk'];return `<table class=bt><tr><th rowspan=2 style="vertical-align:bottom">Version</th>${h.map(t=>`<th class=g colspan=5>${TFL[t]}</th>`).join('')}</tr><tr>${h.map(()=>`<th class="n g">Trades</th><th class=n>Hit</th><th class=n>Avg</th><th class=n>Recent</th><th>Verdict</th>`).join('')}</tr>${c.rows.map(r=>`<tr><td><span style="color:${r.d>0?C.up:C.dn};font-family:var(--mono)">${r.d>0?'L':'S'}</span>&nbsp; <span style="color:#fff;font-weight:500">${esc(r.name)}</span></td>${h.map(t=>{const x=r.tf[t];return x?`<td class="n g">${N(x.n)}</td><td class=n>${x.win==null?'–':x.win+'%'}</td><td class=n>${R(x.R)}</td><td class=n>${R(x.oos)}</td><td>${tag(x.v,1)}</td>`:`<td class="n g mu">–</td><td class="n mu">–</td><td class="n mu">–</td><td class="n mu">–</td><td class=mu>Not tested</td>`}).join('')}</tr>`).join('')}</table>`}
+D.cards.forEach((c,i)=>{const good=[],fam=c.family==='chart'?'Chart pattern':c.family==='candle'?'Candlestick':'Indicator setup';
+ c.rows.forEach(r=>['1h','1d','1wk'].forEach(t=>{const x=r.tf[t];if(x&&x.v==='Confirmed')good.push((r.d>0?'Long ':'Short ')+TFL[t].toLowerCase())}));
+ const uniq=[...new Set(good)],stamp=uniq.length?`<span class=stamp style="--c:${C.up}">Confirmed</span><span class=mono style="font-size:10px">${uniq.join(' · ')}</span>`:(!judged(c)?`<span class=stamp style="--c:${C.mu}">Not enough data</span>`:c.tier===3?`<span class=stamp style="--c:${C.ink}">Promising only</span>`:`<span class=stamp style="--c:${C.dn}">No edge</span><span class=mono style="font-size:10px">No version confirmed</span>`);
+ const e=c.ex,oc=e?{target:['Target hit',C.up],stop:['Stopped out',C.dn],timeout:['Timed out',C.am],open:['Still open',C.mu]}[e.out]:null;
+ const st=c.stocks,pick=st.length>8?[...st.slice(0,4),...st.slice(-4)]:st,m=Math.max(0.01,...pick.map(s=>Math.abs(s.R)));
+ OUT+=page('P'+String(i+1).padStart(2,'0'),c.title,`<div style="display:flex;align-items:flex-end;gap:12px"><div><div class=lab>05 · ${fam} · ${String(i+1).padStart(2,'0')} of ${D.cards.length}</div><h1>${esc(c.title)}</h1></div><span class=sp></span><div style="display:flex;align-items:center;gap:8px;padding-bottom:5px">${stamp}</div></div>
+<div class=cols style="grid-template-columns:330px 1fr;flex:1">${ex('Schematic',`<div class=plot>${draw(c.draw)}</div>`,'')}
+${e?ex(`Most recent occurrence: ${esc(e.name)}, ${e.ticker.replace('-USD','')}, ${TFL[e.tf].toLowerCase()} bars, ${e.date}`,plot('ex',i),`Result: <span style="color:${oc[1]}">${oc[0]} after ${e.held} bars, ${sg(e.R)}R</span>. Chosen by rule: the latest occurrence with enough bars after it to score. Not selected for outcome.`):ex('Most recent occurrence','<div class=plot style="display:grid;place-items:center"><span class=mu>No scoreable occurrence on the watchlist in the published window.</span></div>','')}</div>
+${ex('Backtest on '+D.tickers+' S&amp;P 500 stocks, after costs',grid(c),'Avg and Recent are average result per trade in R. Hit is the share of trades reaching target before stop.')}
+<div class=cols style="grid-template-columns:1.25fr 1fr .8fr">
+<div class=ex><div class=t><b>DEFINITION</b><span>What it is and how it is traded</span></div><p>${esc(c.what)} ${esc(c.means)}</p><p style="margin-top:5px;color:#fff">${esc(c.trade)}</p></div>
+<div class=ex><div class=t><b>BY TICKER</b><span>${st.length?esc(c.slabel):'Per-ticker breakdown'}</span></div>${pick.length?pick.map(s=>`<div class=hb><span style="color:#fff">${s.t.replace('-USD','')}</span><span style="display:block;position:relative;height:9px"><i style="position:absolute;${s.R>=0?'left:50%':'right:50%'};width:${50*Math.abs(s.R)/m}%;background:${s.R>=0?C.up:C.dn}"></i><i style="position:absolute;left:50%;top:-2px;width:1px;height:13px;background:var(--hair)"></i></span><span style="text-align:right">${R(s.R)}</span><span class=mu style="text-align:right">n${s.n}</span></div>`).join(''):'<p class=mu>Too few occurrences per ticker to show.</p>'}</div>
+<div class=ex><div class=t><b>LIVE</b><span>Last 8 weeks</span></div>${c.live.length?`<table><tr><th>Side</th><th class=n>Closed</th><th class=n>Hit</th><th class=n>Avg</th></tr>${c.live.map(l=>`<tr><td style="color:#fff">${l.side[0].toUpperCase()+l.side.slice(1)}</td><td class=n>${l.n}</td><td class=n>${l.win}%</td><td class=n>${R(l.R)}</td></tr>`).join('')}</table>`:'<p class=mu>No closed live signals yet.</p>'}</div></div>`)});
+// ---- method
+OUT+=page('METH','Method and limits',`<div><div class=lab>06 · Method</div><h1>How every pattern was judged</h1></div>
+<div class=cols style="grid-template-columns:1fr 1fr;flex:1"><div class=ex><div class=t><b>TESTS</b><span>Five tests, applied to every pattern</span></div><div class=find>
+<div><span><b>Whole index.</b> ${D.tickers} S&amp;P 500 stocks on hourly, daily and weekly bars, not a hand-picked list.</span></div>
+<div><span><b>Fixed rules.</b> Enter at the next bar’s open. Stop and target checked bar by bar. Both in one bar counts as a loss.</span></div>
+<div><span><b>Costs charged.</b> Commission and slippage on every entry and exit.</span></div>
+<div><span><b>Out-of-sample.</b> Results must hold on a recent period kept apart from the older data.</span></div>
+<div><span><b>Luck filter.</b> Testing hundreds of ideas always finds lucky ones. A false-discovery-rate correction removes them.</span></div></div>
+<div class=t style="margin-top:18px"><b>LIMITS</b><span>What this study cannot tell you</span></div><div class=find>
+<div><span>The index list is today’s members. Companies that were dropped are missing, which flatters long results.</span></div>
+<div><span>Per-ticker figures come from a 16-name watchlist with small samples. Treat them as colour, not proof.</span></div>
+<div><span>Hourly history is about two years. Daily and weekly go back to each stock’s listing.</span></div></div></div>
+<div class=ex><div class=t><b>VERDICTS</b><span>What each label means</span></div><table>${[['Confirmed','Profitable after costs, still profitable on recent data, and statistically significant.'],['Promising','Profitable in both periods but short of the significance bar.'],['Watchlist only','Worked on a hand-picked list, not on the index.'],['Faded out-of-sample','Worked in older data, then stopped.'],['Costs kill it','A small edge that trading costs erase.'],['No edge','No reliable profit after costs.'],['Too few trades','Not enough occurrences to judge.']].map(x=>`<tr><td style="width:140px;height:30px">${tag(x[0])}</td><td style="white-space:normal">${x[1]}</td></tr>`).join('')}</table>
+<p class=mu style="margin-top:18px;font-size:10px">Educational research, not investment advice. Backtests are hypothetical, are prepared with the benefit of hindsight and do not predict future returns. Trading involves risk of loss. You are responsible for your own decisions.</p></div></div>`);
+document.getElementById('root').innerHTML=OUT;
+// ---- charts, drawn to the measured size of each plot
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" fill="${o.c||C.mu}" font-size="${o.s||8.5}" font-family="IBM Plex Mono" text-anchor="${o.a||'start'}" font-weight="${o.w||400}">${s}</text>`;
+const fmtP=v=>v>=1000?v.toFixed(0):v>=100?v.toFixed(1):v>=1?v.toFixed(2):v.toFixed(4);
+function candles(el,ca,o={}){const W=el.clientWidth,H=el.clientHeight,pr=o.axis===false?0:52,pt=10,pb=o.axis===false?0:14,n=ca.length;
+ let lo=Math.min(...ca.map(k=>k[2])),hi=Math.max(...ca.map(k=>k[1]));if(o.e){lo=Math.min(lo,o.e.stop,o.e.tgt);hi=Math.max(hi,o.e.stop,o.e.tgt)}const pad=(hi-lo)*.06;lo-=pad;hi+=pad;
+ const X=i=>(i+.5)*(W-pr)/n,Y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb),bw=Math.max(1,Math.min(9,(W-pr)/n*.62));let s='';
+ if(o.axis!==false)for(let g=0;g<=4;g++){const v=lo+(hi-lo)*g/4,y=Y(v);s+=`<line x1="0" x2="${W-pr}" y1="${y}" y2="${y}" stroke="${C.hair}" stroke-width="1"/>`+T(W-pr+6,y+3,fmtP(v))}
+ if(o.e){const e=o.e,x0=X(e.i+1)-bw,x1=X(Math.min(n-1,e.i+e.held))+bw;
+  s+=`<rect x="${x0}" y="${Y(Math.max(e.entry,e.tgt))}" width="${x1-x0}" height="${Math.abs(Y(e.tgt)-Y(e.entry))}" fill="${C.up}" opacity=".10"/><rect x="${x0}" y="${Y(Math.max(e.entry,e.stop))}" width="${x1-x0}" height="${Math.abs(Y(e.stop)-Y(e.entry))}" fill="${C.dn}" opacity=".10"/>`;
+  s+=`<line x1="${X(e.i)}" x2="${X(e.i)}" y1="${pt}" y2="${H-pb}" stroke="${C.am}" stroke-width="1" stroke-dasharray="2 3"/>`+T(X(e.i)-4,pt+8,'SIGNAL',{c:C.am,a:'end'})}
+ ca.forEach((k,i)=>{const up=k[3]>=k[0],c=o.mono?'#3a424d':(up?C.up:C.dn),x=X(i),t=Y(Math.max(k[0],k[3])),b=Y(Math.min(k[0],k[3]));
+  s+=`<line x1="${x}" x2="${x}" y1="${Y(k[1])}" y2="${Y(k[2])}" stroke="${c}" stroke-width="1"/><rect x="${x-bw/2}" y="${t}" width="${bw}" height="${Math.max(1,b-t)}" fill="${c}"/>`});
+ if(o.e){const e=o.e,x0=X(e.i+1)-bw,xe=W-pr;[['TARGET',e.tgt,C.up],['ENTRY',e.entry,C.ink],['STOP',e.stop,C.dn]].forEach(([l,v,c])=>{s+=`<line x1="${x0}" x2="${xe}" y1="${Y(v)}" y2="${Y(v)}" stroke="${c}" stroke-width="1" ${l==='ENTRY'?'':'stroke-dasharray="4 3"'}/><rect x="${xe}" y="${Y(v)-7}" width="${pr}" height="14" fill="${c}"/>`+T(xe+4,Y(v)+3,fmtP(v),{c:'#0b0e11',w:600})+T(x0+3,Y(v)-3,l,{c:C.ink})})}
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Price chart">${s}</svg>`}
+function lines(el,series,o={}){const W=el.clientWidth,H=el.clientHeight,pl=8,pr=58,pt=12,pb=18;const all=series.flatMap(s=>s.pts.map(p=>p[1]));let lo=Math.min(...all,o.zero?0:Infinity),hi=Math.max(...all,o.zero?0:-Infinity);const pad=(hi-lo)*.08;lo-=pad;hi+=pad;
+ const days=[...new Set(series.flatMap(s=>s.pts.map(p=>p[0])))].sort(),X=d=>pl+days.indexOf(d)/(days.length-1)*(W-pl-pr),Y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb);let s='';
+ for(let g=0;g<=4;g++){const v=lo+(hi-lo)*g/4;s+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="${C.hair}"/>`+T(W-pr+6,Y(v)+3,o.fmt?o.fmt(v):v.toFixed(0))}
+ if(o.zero)s+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(0)}" y2="${Y(0)}" stroke="${C.mu}"/>`;
+ [0,Math.floor(days.length/2),days.length-1].forEach((i,k)=>s+=T(X(days[i]),H-5,days[i].slice(5),{a:k===0?'start':k===2?'end':'middle'}));
+ series.forEach(z=>{s+=`<polyline fill="none" stroke="${z.c}" stroke-width="1.6" stroke-linejoin="round" points="${z.pts.map(p=>X(p[0])+','+Y(p[1])).join(' ')}"/>`;const e=z.pts[z.pts.length-1];s+=`<rect x="${W-pr}" y="${Y(e[1])-7}" width="${pr}" height="14" fill="${z.c}"/>`+T(W-pr+4,Y(e[1])+3,z.end,{c:'#0b0e11',w:600});if(z.l)s+=T(X(z.pts[Math.floor(z.pts.length*.45)][0]),Y(z.pts[Math.floor(z.pts.length*.45)][1])-7,z.l,{c:C.ink,a:'middle'})});
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart">${s}</svg>`}
+document.fonts.ready.then(()=>{document.querySelectorAll('.plot[data-k]').forEach(el=>{const k=el.dataset.k,i=+el.dataset.i;
+ if(k==='ex'){const e=D.cards[i].ex;candles(el,e.candles,{e})}
+ else if(k==='cover')candles(el,D.cover,{axis:false,mono:true})
+ else if(k==='curve')lines(el,[{pts:D.curve['Confirmed'],c:C.dn,end:sg(D.curve['Confirmed'].at(-1)[1],0)+'R',l:'Confirmed setups'},{pts:D.curve['No edge'],c:C.up,end:sg(D.curve['No edge'].at(-1)[1],0)+'R',l:'No-edge setups'}],{zero:true,fmt:v=>sg(v,0)+'R'})
+ else if(k==='spy')lines(el,[{pts:D.spy,c:C.ink,end:D.spy.at(-1)[1].toFixed(0)}],{fmt:v=>v.toFixed(0)})});
+ document.body.dataset.ready=1});
+</script></body></html>
