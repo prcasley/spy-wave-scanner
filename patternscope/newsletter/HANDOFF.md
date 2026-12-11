@@ -16,9 +16,11 @@ Three readers: the owner, the agent on the owner's computer, and any later cloud
 | Name | "Swing Scorecard" | **Confirmed by the owner 10 Dec.** Trademark, domain and handles NOT checked. |
 | Renewal price | $5 a month | **Confirmed by the owner 10 Dec.** |
 | Tests | `pytest tests/ --ignore=tests/test_api.py` | 89 pass (`test_api.py` fails to import for an unrelated, older reason) |
-| Branch / PR | `claude/sharp-fermi-f0fzat`, PR #5 into `main` | **Merged 10 Dec** (merge commit `c5e561a`). The Pages deployment for it reported success. The cloud session could not open the live URL (blocked network), so nobody has looked at the live page yet. |
+| Branch / PR | `claude/sharp-fermi-f0fzat`, PR #5 into `main` | **Merged 10 Dec** (merge commit `c5e561a`). The Pages deployment for it reported success. Live page confirmed loading by the owner's desktop session on 11 Dec. |
 
-Live URL after merge: `https://prcasley.github.io/spy-wave-scanner/scorecard/`
+Live URL: `https://prcasley.github.io/spy-wave-scanner/docs/scorecard/` (verified from the owner's computer on 11 Dec:
+the page, `Swing-Scorecard-001.pdf` and `swing-scorecard-promo.mp4` all load). GitHub Pages serves the root of
+`main`, not the `docs` folder, so the address includes `/docs/`. The same address without `/docs/` returns 404.
 
 ## 2. What the owner has to do (the minimum)
 
@@ -40,8 +42,8 @@ The cloud session had no browser logged in as the owner and no outside accounts.
   owner fills those.
 - **Wire the checkout link**: set `SUBSCRIBE_URL` and `RENEWAL_PRICE` at the bottom of
   `docs/scorecard/index.html`, commit, push to `claude/sharp-fermi-f0fzat`.
-- **Check the live site** after the merge (GitHub Pages was blocked from the cloud
-  session): page loads, images load, sample PDF opens, button opens checkout.
+- **Check the checkout** once the link is set: the button opens it and a purchase delivers the files.
+  (Page, sample PDF and video were already confirmed loading on 11 Dec.)
   Do one real $1 test purchase with the owner if they agree, to see the files arrive.
 - **Post on Reddit** from the owner's account, after they approve the text (section 5).
 - **Check the name**: search the trademark register, the .com, and the handle on
