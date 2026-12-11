@@ -35,7 +35,8 @@ paid PDFs must never be committed. Only the free sample issue lives in `docs/sco
 | `data/charts.json` | Candles for the charts, taken from the cockpit page on 9 Dec 2026 |
 | `data/signals_all.json` | Signals collected from the git history of `docs/patterns/latest.json` |
 | `DESIGN.md` | Visual rules for every page and the site |
-| `LISTING.md` | Paste-ready product listing, video captions and a group-chat message |
+| `LISTING.md` | Paste-ready Gumroad listing, Etsy listings, video captions and a group-chat message |
+| `etsy/` | Etsy listing images (2000×1500 JPG). `node etsy/shots.js` rebuilds the two hero images and writes raw page shots to `etsy/_p/`; the other JPGs were made from those page shots with a one-off Pillow resize that is not saved as a script. |
 
 `score.py` has not been re-run from this folder; everything else has.
 The weekly issue number ("001") and `data/charts.json` are fixed: issue 002 needs fresh

@@ -26,11 +26,15 @@ at the repo root); use the short one in posts and captions.
 ## 2. What the owner has to do (the minimum)
 
 1. ~~Name~~ and 2. ~~renewal price~~: done (Swing Scorecard, $5 a month).
+**Selling plan (owner, 11 Dec): Gumroad for the subscription, Etsy for the two books as one-off downloads.**
+Etsy listing text, prices, tags and image order are in `LISTING.md`; the images are in `etsy/`.
+
 3. **Create one seller account and connect a payout method.** Gumroad is the simplest:
    it does $1 first month, then recurring, and delivers the files. Only the owner can do
    this: it needs their identity and bank details.
 4. ~~Merge PR #5~~: done. The checkout-link change will need one more small merge.
-5. **Approve the Reddit post text** before it goes up under their account.
+5. **Open an Etsy shop** (identity and payout details are the owner's to enter), then the agent can create the two listings from `LISTING.md`.
+6. **Approve the Reddit post text** before it goes up under their account.
 
 ## 3. What the agent on the owner's computer can do that the cloud session could not
 

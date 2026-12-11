@@ -69,7 +69,7 @@ spy-wave-scanner/
 │                                      # cockpit.py (Glass Cockpit front page -> docs/patterns/index.html; report.py -> classic.html),
 │                                      # feed.py (latest.json signal feed for other apps), data.py load_ccxt (crypto via CCXT/coinbase)
 │                                      # reportcard.py (Pattern Report Card: free landing page + full print-ready report from verdicts.csv)
-│   ├── newsletter/                    # Swing Scorecard: HANDOFF.md (launch state + next steps — read first), LISTING.md (paste-ready listing + captions), product generators, video/, data/, DESIGN.md
+│   ├── newsletter/                    # Swing Scorecard: HANDOFF.md (launch state + next steps — read first), LISTING.md (paste-ready Gumroad + Etsy listings, captions), etsy/ (Etsy listing images), product generators, video/, data/, DESIGN.md
 │   ├── INTEGRATION.md                 # Brief for the agent wiring the local paper-trading simulator to latest.json
 │   ├── pyproject.toml                 # pip-installable: pip install "patternscope[data] @ git+...#subdirectory=patternscope"
 │
