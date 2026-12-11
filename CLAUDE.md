@@ -16,6 +16,7 @@ spy-wave-scanner/
 ├── Procfile                           # Process entry for hosted deploys
 ├── _config.yml                        # Jekyll theme config (legacy Pages; unused once Pages source = GitHub Actions)
 ├── .gitignore
+├── scorecard/index.html               # Redirect: short URL /scorecard/ -> /docs/scorecard/ (Pages serves the repo root)
 │
 ├── config/
 │   ├── settings.yaml                  # Timeframes, pivot sensitivity, fib levels, indicator params
