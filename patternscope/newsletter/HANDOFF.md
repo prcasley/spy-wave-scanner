@@ -20,7 +20,8 @@ Three readers: the owner, the agent on the owner's computer, and any later cloud
 
 Live URL: `https://prcasley.github.io/spy-wave-scanner/docs/scorecard/` (verified from the owner's computer on 11 Dec:
 the page, `Swing-Scorecard-001.pdf` and `swing-scorecard-promo.mp4` all load). GitHub Pages serves the root of
-`main`, not the `docs` folder, so the address includes `/docs/`. The same address without `/docs/` returns 404.
+`main`, not the `docs` folder, so the address includes `/docs/`. The short address `https://prcasley.github.io/spy-wave-scanner/scorecard/` redirects there (`scorecard/index.html`
+at the repo root); use the short one in posts and captions.
 
 ## 2. What the owner has to do (the minimum)
 
