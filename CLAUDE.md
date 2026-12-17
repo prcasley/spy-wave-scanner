@@ -22,6 +22,9 @@ spy-wave-scanner/
 │   ├── settings.yaml                  # Timeframes, pivot sensitivity, fib levels, indicator params
 │   └── alert_config.yaml             # Slack webhooks, email, SMS delivery config
 │
+├── data/
+│   └── spy_db.xlsx                    # SPY database workbook: daily bars since 2004, hourly + 4h bars, key levels, scored forecast log (market data only, no positions)
+│
 ├── dashboard/
 │   ├── generate.py            [664L]  # Positioning dashboard generator — Twelve Data + Alpha Vantage, stdlib only
 │   ├── deepdive.py            [102L]  # PROTOTYPE — single-ticker gate score; needs /tmp/spy/ inputs, not runnable as-is
