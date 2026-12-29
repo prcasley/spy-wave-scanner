@@ -1,80 +1,80 @@
-$NBIS: 1h data not available for startTime=1729517400 and endTime=1798249432. The requested range must be within the last 730 days.
+$NBIS: 1h data not available for startTime=1729517400 and endTime=1798516721. The requested range must be within the last 730 days.
 
 1 Failed download:
-['NBIS']: 1h data not available for startTime=1729517400 and endTime=1798249432. The requested range must be within the last 730 days.
-$NBIS: 1h data not available for startTime=1729517400 and endTime=1798249434. The requested range must be within the last 730 days.
+['NBIS']: 1h data not available for startTime=1729517400 and endTime=1798516721. The requested range must be within the last 730 days.
+$NBIS: 1h data not available for startTime=1729517400 and endTime=1798516724. The requested range must be within the last 730 days.
 
 1 Failed download:
-['NBIS']: 1h data not available for startTime=1729517400 and endTime=1798249434. The requested range must be within the last 730 days.
-$NBIS: 1h data not available for startTime=1729517400 and endTime=1798249438. The requested range must be within the last 730 days.
+['NBIS']: 1h data not available for startTime=1729517400 and endTime=1798516724. The requested range must be within the last 730 days.
+$NBIS: 1h data not available for startTime=1729517400 and endTime=1798516728. The requested range must be within the last 730 days.
 
 1 Failed download:
-['NBIS']: 1h data not available for startTime=1729517400 and endTime=1798249438. The requested range must be within the last 730 days.
+['NBIS']: 1h data not available for startTime=1729517400 and endTime=1798516728. The requested range must be within the last 730 days.
   ERROR NBIS 1h: No data for NBIS 1h: None
-  SPY    1h     5061 bars    6433 detections  5 live
-  SPY    1d     8535 bars   10668 detections  3 live
-  SPY    1wk    1770 bars    1744 detections  0 live
-  QQQ    1h     5062 bars    6401 detections  5 live
-  QQQ    1d     6993 bars    8468 detections  2 live
-  QQQ    1wk    1451 bars    1401 detections  1 live
-  NVDA   1h     5062 bars    6305 detections  2 live
-  NVDA   1d     7025 bars    8088 detections  1 live
-  NVDA   1wk    1458 bars    1429 detections  1 live
-  TSLA   1h     5062 bars    6260 detections  5 live
-  TSLA   1d     4149 bars    4791 detections  2 live
-  TSLA   1wk     861 bars     919 detections  0 live
-  MU     1h     5062 bars    6297 detections  2 live
-  MU     1d    10725 bars   12495 detections  0 live
-  MU     1wk    2222 bars    2113 detections  0 live
-  GOOGL  1h     5062 bars    6163 detections  4 live
-  GOOGL  1d     5624 bars    6444 detections  3 live
-  GOOGL  1wk    1167 bars    1129 detections  0 live
-  NBIS   1d      547 bars     617 detections  1 live
-  skip NBIS 1wk: only 114 bars
-  DELL   1h     5061 bars    6209 detections  1 live
-  DELL   1d     2604 bars    2887 detections  2 live
-  DELL   1wk     541 bars     496 detections  3 live
-  BE     1h     5058 bars    6428 detections  0 live
-  BE     1d     2117 bars    2299 detections  0 live
-  BE     1wk     440 bars     409 detections  0 live
-  CLSK   1h     5055 bars    6596 detections  6 live
-  CLSK   1d     2540 bars    2684 detections  1 live
-  CLSK   1wk     528 bars     491 detections  1 live
-  TSLW   1h     2731 bars    3801 detections  1 live
-  TSLW   1d      466 bars     558 detections  3 live
-  skip TSLW 1wk: only 97 bars
-  BTC-USD 1h    17489 bars   19387 detections  1 live
-  BTC-USD 1d     4000 bars    3892 detections  0 live
-  BTC-USD 1wk     572 bars     521 detections  1 live
-  ETH-USD 1h    17489 bars   18857 detections  1 live
-  ETH-USD 1d     3873 bars    3613 detections  2 live
-  ETH-USD 1wk     554 bars     476 detections  0 live
-  SOL-USD 1h    17489 bars   18925 detections  3 live
-  SOL-USD 1d     2019 bars    1904 detections  0 live
-  SOL-USD 1wk     289 bars     249 detections  0 live
-  XRP-USD 1h    17489 bars   19181 detections  2 live
-  XRP-USD 1d     1957 bars    1817 detections  1 live
-  XRP-USD 1wk     281 bars     273 detections  2 live
-  DOGE-USD 1h    17489 bars   18977 detections  2 live
-  DOGE-USD 1d     2033 bars    1899 detections  0 live
-  DOGE-USD 1wk     291 bars     241 detections  0 live
+  SPY    1h     5040 bars    6408 detections  2 live
+  SPY    1d     8536 bars   10681 detections  2 live
+  SPY    1wk    1771 bars    1748 detections  0 live
+  QQQ    1h     5043 bars    6387 detections  3 live
+  QQQ    1d     6994 bars    8475 detections  1 live
+  QQQ    1wk    1452 bars    1403 detections  0 live
+  NVDA   1h     5043 bars    6283 detections  4 live
+  NVDA   1d     7026 bars    8101 detections  0 live
+  NVDA   1wk    1459 bars    1429 detections  0 live
+  TSLA   1h     5043 bars    6234 detections  2 live
+  TSLA   1d     4150 bars    4793 detections  2 live
+  TSLA   1wk     862 bars     919 detections  0 live
+  MU     1h     5046 bars    6285 detections  3 live
+  MU     1d    10726 bars   12426 detections  2 live
+  MU     1wk    2223 bars    2100 detections  3 live
+  GOOGL  1h     5044 bars    6139 detections  2 live
+  GOOGL  1d     5625 bars    6443 detections  3 live
+  GOOGL  1wk    1168 bars    1129 detections  1 live
+  NBIS   1d      548 bars     618 detections  2 live
+  skip NBIS 1wk: only 115 bars
+  DELL   1h     5042 bars    6202 detections  7 live
+  DELL   1d     2605 bars    2887 detections  1 live
+  DELL   1wk     542 bars     491 detections  0 live
+  BE     1h     5039 bars    6406 detections  6 live
+  BE     1d     2118 bars    2299 detections  0 live
+  BE     1wk     441 bars     409 detections  0 live
+  CLSK   1h     5034 bars    6553 detections  6 live
+  CLSK   1d     2541 bars    2684 detections  1 live
+  CLSK   1wk     529 bars     491 detections  0 live
+  TSLW   1h     2719 bars    3790 detections  3 live
+  TSLW   1d      467 bars     560 detections  3 live
+  skip TSLW 1wk: only 98 bars
+  BTC-USD 1h    17489 bars   19405 detections  2 live
+  BTC-USD 1d     4000 bars    3888 detections  1 live
+  BTC-USD 1wk     573 bars     524 detections  2 live
+  ETH-USD 1h    17489 bars   18857 detections  2 live
+  ETH-USD 1d     3876 bars    3615 detections  2 live
+  ETH-USD 1wk     555 bars     478 detections  2 live
+  SOL-USD 1h    17489 bars   18916 detections  1 live
+  SOL-USD 1d     2022 bars    1908 detections  0 live
+  SOL-USD 1wk     290 bars     250 detections  1 live
+  XRP-USD 1h    17489 bars   19176 detections  3 live
+  XRP-USD 1d     1960 bars    1821 detections  2 live
+  XRP-USD 1wk     282 bars     273 detections  0 live
+  DOGE-USD 1h    17489 bars   18979 detections  4 live
+  DOGE-USD 1d     2036 bars    1906 detections  1 live
+  DOGE-USD 1wk     292 bars     241 detections  0 live
 
-Done in 145s -> output/report.html
+Done in 182s -> output/report.html
 
 Best pooled patterns (grade A/B):
 tf                        pattern direction    n  target_pct  expectancy_R grade
-1d  Descending Triangle (break ↑)      LONG  169        27.2         0.471     B
-1d Symmetrical Triangle (break ↑)      LONG  119        10.1         0.454     B
-1d   Ascending Triangle (break ↑)      LONG  110        39.1         0.391     B
-1d           Three White Soldiers      LONG   24         4.2         0.390     B
+1d  Descending Triangle (break ↑)      LONG  172        27.9         0.479     B
+1d Symmetrical Triangle (break ↑)      LONG  120        10.0         0.454     B
+1d           Three White Soldiers      LONG   23         4.3         0.376     B
 1d          Golden Cross (50/200)      LONG  158        25.3         0.365     A
-1d         Bullish RSI Divergence      LONG  169        25.4         0.340     A
-1d          52-Week High Breakout      LONG  569        28.3         0.305     B
-1d                      Bull Flag      LONG  318        14.5         0.261     A
-1d   Descending Channel (break ↑)      LONG  102        39.2         0.258     A
-1d   Ascending Triangle (break ↓)     SHORT  132        22.0         0.225     B
-1d         MACD Zero-Line Cross ↑      LONG 1004        24.3         0.221     B
-1d                   Bull Pennant      LONG   64        21.9         0.205     B
+1d         Bullish RSI Divergence      LONG  167        25.1         0.329     A
+1d   Ascending Triangle (break ↑)      LONG  109        37.6         0.325     B
+1d          52-Week High Breakout      LONG  569        28.3         0.306     B
+1d                      Bull Flag      LONG  317        14.5         0.262     A
+1d   Ascending Triangle (break ↓)     SHORT  131        22.1         0.229     B
+1d   Descending Channel (break ↑)      LONG  103        37.9         0.229     B
+1d         MACD Zero-Line Cross ↑      LONG 1003        24.3         0.219     B
+1d       Inverse Head & Shoulders      LONG  113        30.1         0.210     B
+1d    Ascending Channel (break ↑)      LONG   44        43.2         0.190     B
 1d               Bullish Marubozu      LONG  452        36.7         0.188     B
 1d           Inverse Cup & Handle     SHORT   22        18.2         0.188     B
-1d             TTM Squeeze Fire ↑      LONG  793        23.0         0.185     B
